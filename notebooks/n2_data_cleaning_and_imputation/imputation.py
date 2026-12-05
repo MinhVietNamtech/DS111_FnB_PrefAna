@@ -359,3 +359,74 @@ def impute_missing_time(df, city_col='City', district_col='District',
 
     return df_cleaned
 
+
+# Các hàm hỗ trợ tính mode theo nhóm
+def _mode_first(x):
+    m = x.mode()
+    return m.iloc[0] if not m.empty else np.nan
+
+def _row_keys(df, cols):
+    return list(zip(*[df[c] for c in cols]))
+
+def _group_mode_map(df, cols, target):
+    res = df.groupby(cols)[target].agg(_mode_first)
+    keys = res.index if isinstance(res.index, pd.MultiIndex) else [(k,) for k in res.index]
+    return {tuple(k): v for k, v in zip(keys, res.values) if not pd.isna(v)}
+
+# Lớp điền khuyết bằng Mode theo khu vực (fit trên train, transform cho test)
+class LocationModeImputer:
+    """
+    Cùng cách tính với impute_by_location(): mode theo (City, District) rồi mode toàn cục,
+    nhưng các giá trị mode được học từ tập train để tránh rò rỉ dữ liệu.
+    """
+    def __init__(self, target_col, city_col='City', district_col='District'):
+        self.target_col, self.group_cols = target_col, [city_col, district_col]
+        self.group_map, self.global_value = {}, 'Unknown'
+
+    def fit(self, df):
+        global_mode = df[self.target_col].mode()
+        self.global_value = global_mode.iloc[0] if not global_mode.empty else 'Unknown'
+        self.group_map = _group_mode_map(df, self.group_cols, self.target_col)
+        return self
+
+    def transform(self, df):
+        df = df.copy()
+        fill = pd.Series([self.group_map.get(k, np.nan) for k in _row_keys(df, self.group_cols)], index=df.index)
+        df[self.target_col] = df[self.target_col].fillna(fill).fillna(self.global_value)
+        return df
+
+# Lớp điền khuyết các cột thời gian theo Mode phân cấp (fit trên train, transform cho test)
+class HierarchicalModeImputer:
+    """
+    Cùng cách tính với impute_missing_time(): (City, District, Type) -> (City, District) -> City -> toàn cục,
+    các bảng mode được học từ tập train.
+    """
+    LEVELS = [['City', 'District', 'Type'], ['City', 'District'], ['City']]
+
+    def __init__(self, target_col):
+        self.target_col = target_col
+        self.level_maps, self.global_value = [], np.nan
+
+    def fit_transform(self, df):
+        df = df.copy()
+        self.level_maps = []
+        for cols in self.LEVELS:
+            mp = _group_mode_map(df, cols, self.target_col)
+            self.level_maps.append((cols, mp))
+            df = self._fill(df, cols, mp)
+        gm = df[self.target_col].mode()
+        self.global_value = gm.iloc[0] if not gm.empty else np.nan
+        df[self.target_col] = df[self.target_col].fillna(self.global_value)
+        return df
+
+    def transform(self, df):
+        df = df.copy()
+        for cols, mp in self.level_maps:
+            df = self._fill(df, cols, mp)
+        df[self.target_col] = df[self.target_col].fillna(self.global_value)
+        return df
+
+    def _fill(self, df, cols, mp):
+        fill = pd.Series([mp.get(k, np.nan) for k in _row_keys(df, cols)], index=df.index)
+        df[self.target_col] = df[self.target_col].fillna(fill)
+        return df

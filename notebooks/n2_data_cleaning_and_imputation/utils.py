@@ -40,10 +40,13 @@ def calculate_style_frequencies(df, column_name='Style'):
     return style_counts
 
 # Hàm kết hợp dữ liệu từ file shopee và foody (nếu có) và tạo thêm cột cần thiết
-def combine_shopee_foody(shopee_idx: int = None, foody_idx: int = None):
+def combine_shopee_foody(shopee_idx: int = None, foody_idx: int = None,
+                         shopee_dir: str = "../data/data_raw/shopee_csv",
+                         foody_dir: str = "../data/data_raw/foody_csv"):
     '''
     Kết hợp dữ liệu từ foody và shopee sau khi đã tính điểm bình luận
     Tạo thêm cột Foody_points(5) và Shopee_points(5)
+    shopee_dir, foody_dir: thư mục chứa 2 thư mục con D/ và C/ của từng nguồn
     '''
     foody = None
     shopee = None
@@ -53,14 +56,14 @@ def combine_shopee_foody(shopee_idx: int = None, foody_idx: int = None):
         print(f'Có file foody tăng cường! ID: {foody_idx}')
         try:
             # Thử đọc file
-            foody_C = pd.read_csv(f"../data/data_raw/foody_csv/C/C{foody_idx}.csv")
-        except pd.errors.EmptyDataError:
+            foody_C = pd.read_csv(f"{foody_dir}/C/C{foody_idx}.csv")
+        except (pd.errors.EmptyDataError, FileNotFoundError):
             # Nếu file rỗng, gán thành DataFrame trống
             print(f"Cảnh báo: File C{foody_idx}.csv rỗng. Đang bỏ qua...")
             foody_C = pd.DataFrame()
         foody_C = duplicate_emoji_handling(foody_C)
         
-        foody = pd.read_csv(f"../data/data_raw/foody_csv/D/D{foody_idx}.csv")
+        foody = pd.read_csv(f"{foody_dir}/D/D{foody_idx}.csv")
         foody['RestaurantID'] = foody['RestaurantID'].astype(str)
         
         foody_point = calculate_foody_points(foody_C)
@@ -79,14 +82,17 @@ def combine_shopee_foody(shopee_idx: int = None, foody_idx: int = None):
     # Xử lý file shopee (nếu có)
     if shopee_idx is not None:  # Sửa lỗi kiểm tra nếu truyền idx = 0
         print(f'Có file shopee! ID: {shopee_idx}')
-        shopee = pd.read_csv(f"../data/data_raw/shopee_csv/D/D{shopee_idx}.csv")
+        shopee = pd.read_csv(f"{shopee_dir}/D/D{shopee_idx}.csv")
 
         # Bỏ dòng không có đánh giá
         shopee = shopee[shopee['Total votes'].notna()].copy()
         shopee['Shopee_points(5)'] = shopee['Average_rating(5)']
         shopee = shopee.drop(columns=['Average_rating(5)', 'Total votes'], errors='ignore')
 
-        shopee_C = pd.read_csv(f"../data/data_raw/shopee_csv/C/C{shopee_idx}.csv")
+        try:
+            shopee_C = pd.read_csv(f"{shopee_dir}/C/C{shopee_idx}.csv")
+        except (pd.errors.EmptyDataError, FileNotFoundError):
+            shopee_C = pd.DataFrame()
         if len(shopee_C) != 0:
             shopee_C = duplicate_emoji_handling(shopee_C)
             shopee_points = calculate_foody_points(shopee_C)

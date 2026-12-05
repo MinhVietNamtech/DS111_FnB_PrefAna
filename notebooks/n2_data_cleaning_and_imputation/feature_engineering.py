@@ -597,3 +597,12 @@ def create_opening_hour_features(
         df = df.drop(columns=daily_created_cols, errors="ignore")
 
     return df
+
+# Hàm chuẩn hóa cột Type (chuyển từ instruction_list.ipynb)
+def modify_Type(combined_df):
+    combined_df['Type'] = combined_df['Type'].str.replace('sang trọng', 'nhà hàng sang trọng', case=False, regex=False).str.strip(', ')
+    combined_df['Type'] = combined_df['Type'].str.replace('giao cơm văn phòng', 'quán cơm văn phòng', case=False, regex=False).str.strip(', ')
+    combined_df['Is_Vegetarian'] = combined_df['Type'].str.contains('ăn chay', case=False, na=False).astype(int)
+    combined_df['Type'] = combined_df['Type'].str.replace('ăn chay', '', case=False, regex=False).str.strip(', ')
+    combined_df['Type'] = combined_df['Type'].str.replace(',,', ',', regex=False).str.strip(', ')
+    return combined_df
