@@ -15,6 +15,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from crawl_foody import MAX_WORKERS, OUTPUT_DIR, TXT_DIR
 
 # ─── Logging ──────────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -24,10 +25,6 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 # ─── Config ───────────────────────────────────────────────────────────────────
-MAX_WORKERS  = 6      # Số luồng scrape song song
-DRIVER_POOL  = 6      # Số driver tái sử dụng (= MAX_WORKERS)
-OUTPUT_DIR   = r"../../data/data_raw/foody_csv"
-TXT_DIR      = "../../data/data_raw/txt"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(TXT_DIR,    exist_ok=True)
 
@@ -818,8 +815,13 @@ def run_parallel_scraper_with_checkpoint(
     # ── Xuất file cuối ────────────────────────────────────────────────────────
     df_res = pd.DataFrame(all_restaurants)
     df_rev = pd.DataFrame(all_reviews)
-    df_res.to_csv(os.path.join(OUTPUT_DIR, f"D/D{out_name}.csv"), index=False, encoding="utf-8-sig")
-    df_rev.to_csv(os.path.join(OUTPUT_DIR, f"C/C{out_name}.csv"), index=False, encoding="utf-8-sig")
+    d_out_dir = f'{OUTPUT_DIR}/D'
+    c_out_dir = f'{OUTPUT_DIR}/C'
+    os.makedirs(name=d_out_dir, exist_ok=True)
+    os.makedirs(name=c_out_dir, exist_ok=True)
+    
+    df_res.to_csv(os.path.join(d_out_dir, f"D{out_name}.csv"), index=False, encoding="utf-8-sig")
+    df_rev.to_csv(os.path.join(c_out_dir, f"C{out_name}.csv"), index=False, encoding="utf-8-sig")
     log.info(f"Hoàn thành: {len(df_res)} quán, {len(df_rev)} reviews")
     return df_res, df_rev
 
