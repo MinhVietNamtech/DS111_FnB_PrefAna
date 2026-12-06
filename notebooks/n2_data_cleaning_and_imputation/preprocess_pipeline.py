@@ -1,33 +1,3 @@
-"""
-Pipeline xây dựng bộ dữ liệu F&B - phiên bản Python của instruction_list.ipynb, Phần II
-(không gồm các ô EDA/thống kê và phần Modeling).
-
-Các lệnh (chạy từ thư mục notebooks/):
-
-    # I. Gộp dữ liệu Shopee + Foody theo số hiệu file và chấm điểm bình luận bằng PhoBERT
-    #    (chỉ cần khi có file thô mới; FnB/data_raw/sp_fd_csv đã có sẵn kết quả cũ)
-    python n2_data_cleaning_and_imputation/preprocess_pipeline.py combine --ids 1000 1001
-    python n2_data_cleaning_and_imputation/preprocess_pipeline.py combine --all
-
-    # I -> V. Gộp tất cả file sp_fd, chia train/test, tính ngưỡng q1/q2, gán nhãn,
-    #         làm sạch, điền khuyết, tạo đặc trưng, scaling -> lưu dữ liệu + trạng thái pipeline
-    python n2_data_cleaning_and_imputation/preprocess_pipeline.py build
-
-    # Tạo tập test mới từ dữ liệu vừa cào (notebooks/data/data_raw/foody_csv & shopee_csv)
-    python n2_data_cleaning_and_imputation/preprocess_pipeline.py test [--ids 71 1000]
-
-    # Demo: nhập tay thông tin quán -> dữ liệu sẵn sàng để phân loại
-    python n2_data_cleaning_and_imputation/preprocess_pipeline.py demo
-
-Dữ liệu đầu vào lấy từ FnB/ (bộ dữ liệu gốc của đồ án); mọi kết quả ghi vào notebooks/data/.
-
-Khác biệt có chủ đích so với notebook:
-  * Avg_Price = (Min + Max) / 2 và Price_range = Max - Min (các file đã lưu trước đây dùng nhầm
-    Min + Max/2 và Max - Min/2).
-  * Mode theo khu vực để điền Style, Type, giờ mở/đóng cửa được học từ tập train rồi áp dụng cho
-    tập test (notebook tính mode trên chính tập test).
-  * Tập test mới (lệnh test) bỏ các quán đã có trong train/test cũ để tránh rò rỉ dữ liệu.
-"""
 import re
 import sys
 import argparse
@@ -66,9 +36,9 @@ from n2_data_cleaning_and_imputation.utils import (
 warnings.filterwarnings("ignore")
 
 # ─── Đường dẫn mặc định ───────────────────────────────────────────────────────
-REPO_DIR = NOTEBOOKS_DIR.parent                                   # DS108.Q21/
-SOURCE_RAW = REPO_DIR / "FnB" / "data_raw"                        # dữ liệu gốc của đồ án (chỉ đọc)
-OUT_DIR = REPO_DIR / "FnB"                                  # nơi ghi mọi kết quả
+REPO_DIR = NOTEBOOKS_DIR.parent                                   # <thư mục dự án>/
+SOURCE_RAW = REPO_DIR / "FnB" / "data_raw"                        # dữ liệu thô của đồ án
+OUT_DIR = REPO_DIR / "FnB"                                        # nơi ghi mọi kết quả
 OUT_RAW = OUT_DIR / "data_raw"
 OUT_PROCESSED = OUT_DIR / "data_processed"
 ARTIFACT_PATH = OUT_DIR / "artifacts" / "preprocessor.joblib"
@@ -76,8 +46,8 @@ ARTIFACT_PATH = OUT_DIR / "artifacts" / "preprocessor.joblib"
 SOURCE_FOODY = SOURCE_RAW / "foody_csv"
 SOURCE_SHOPEE = SOURCE_RAW / "shopee_csv"
 SOURCE_SPFD = SOURCE_RAW / "sp_fd_csv"                            # kết quả gộp đã có
-OUT_SPFD = OUT_RAW / "sp_fd_csv"                                  # kết quả gộp mới (lệnh combine)
-NEW_FOODY = OUT_RAW / "foody_csv"                                 # dữ liệu cào mới (lệnh test)
+OUT_SPFD = OUT_RAW / "sp_fd_csv"                                  # kết quả gộp (lệnh combine ghi đè file cùng số hiệu)
+NEW_FOODY = OUT_RAW / "foody_csv"                                 # file cào mới nằm chung thư mục (lệnh test, cần --ids)
 NEW_SHOPEE = OUT_RAW / "shopee_csv"
 NEW_SPFD = OUT_RAW / "test_new" / "sp_fd_csv"
 
@@ -493,9 +463,10 @@ def run_test(arg):
         pre.q1 = arg.q1
     if arg.q2 is not None:
         pre.q2 = arg.q2
-    ids = arg.ids or sorted(_file_ids(arg.shopee_dir) | _file_ids(arg.foody_dir))
+    # File cào mới nằm chung thư mục với dữ liệu gốc nên phải chỉ rõ số hiệu file mới
+    ids = arg.ids
     if not ids:
-        print(f"Không tìm thấy file D nào trong {arg.shopee_dir} hoặc {arg.foody_dir}.")
+        print("Hãy chỉ định số hiệu các file vừa cào bằng --ids (vd: --ids 233 234).")
         return
     parts = [df for df in combine_files(ids, arg.shopee_dir, arg.foody_dir, arg.spfd_out).values() if not df.empty]
     if not parts:
@@ -622,7 +593,7 @@ def make_parser():
                    help="Các thư mục chứa file sp_fd (thư mục sau ghi đè file cùng tên)")
 
     p = sub.add_parser("test", help="Tạo tập test mới từ dữ liệu vừa cào")
-    p.add_argument("--ids", type=int, nargs="*", help="Số hiệu file (mặc định: tất cả)")
+    p.add_argument("--ids", type=int, nargs="+", required=True, help="Số hiệu các file vừa cào")
     p.add_argument("--foody_dir", default=str(NEW_FOODY))
     p.add_argument("--shopee_dir", default=str(NEW_SHOPEE))
     p.add_argument("--spfd_out", default=str(NEW_SPFD))

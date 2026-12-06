@@ -1,18 +1,3 @@
-"""
-Cào dữ liệu quán ăn (file D) và bình luận (file C) từ ShopeeFood.
-
-Phiên bản script của notebook crawl_from_shopeefood.ipynb, dùng các hàm trong
-shopee_tools.py. Cách dùng tương tự crawl_foody.py:
-
-    python crawl_shopee.py \
-        --shopee_url "https://shopeefood.vn/dong-nai/danh-sach-dia-diem-giao-tan-noi?q=tr%C3%A0%20s%E1%BB%AFa" \
-        --limit 300 --output_index 1000
-
-Kết quả:
-    {output_dir}/D/D{output_index}.csv  - thông tin quán
-    {output_dir}/C/C{output_index}.csv  - bình luận
-    {text_dir}/link_shopee.txt          - danh sách link quán đã thu thập
-"""
 import os
 import time
 import logging
@@ -24,7 +9,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
 
-from shopee_tools import write_file_txt, read_file_txt, human_action_simulation, get_data
+from shopee_tools import write_file_txt, read_file_txt, human_action_simulation, get_data, SHOPEE_CSV_DIR
 
 logging.basicConfig(
     level=logging.INFO,
@@ -32,11 +17,11 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-# get_data() trong shopee_tools.py ghi file tạm theo đường dẫn cố định (tương đối với thư mục chạy)
-SHOPEE_TMP_DIR = "../../data/data_raw/shopee_csv"
+# get_data() trong shopee_tools.py ghi file tạm Dtmp.csv / Ctmp.csv vào FnB/data_raw/shopee_csv
+SHOPEE_TMP_DIR = SHOPEE_CSV_DIR
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "data"))  # notebooks/data
+DATA_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "FnB"))  # <thư mục dự án>/FnB
 
 ITEM_XPATH = '//div[@class="now-list-restaurant"]//div[@class="list-restaurant"]/div[@class="item-restaurant"]'
 COUNT_XPATH = '//*[@id="app"]/div/div[1]/div[1]/div[1]/div[2]/div'
@@ -136,7 +121,8 @@ def parse_args():
     parser.add_argument("--output_index", type=int, required=True,
                         help="Số hiệu file đầu ra: D{index}.csv và C{index}.csv")
     parser.add_argument("--output_dir", type=str, default=os.path.join(DATA_DIR, "data_raw", "shopee_csv"))
-    parser.add_argument("--text_dir", type=str, default=os.path.join(DATA_DIR, "data_raw", "text_dir"))
+    parser.add_argument("--text_dir", type=str, default=os.path.join(DATA_DIR, "data_raw", "txt"))
+    parser.add_argument("--overwrite", action="store_true", help="Cho phép ghi đè file D/C đã tồn tại")
     parser.add_argument("--restaurant_id_start", type=int, default=1)
     parser.add_argument("--review_id_start", type=int, default=1)
     parser.add_argument("--skip_links", action="store_true",
@@ -149,6 +135,13 @@ def main():
     os.makedirs(arg.text_dir, exist_ok=True)
     os.makedirs(os.path.join(arg.output_dir, "D"), exist_ok=True)
     os.makedirs(os.path.join(arg.output_dir, "C"), exist_ok=True)
+
+    d_path = os.path.join(arg.output_dir, "D", f"D{arg.output_index}.csv")
+    c_path = os.path.join(arg.output_dir, "C", f"C{arg.output_index}.csv")
+    if (os.path.exists(d_path) or os.path.exists(c_path)) and not arg.overwrite:
+        log.error(f"D{arg.output_index}.csv / C{arg.output_index}.csv đã tồn tại trong {arg.output_dir}. "
+                  "Chọn --output_index khác hoặc thêm --overwrite.")
+        return
 
     link_file = os.path.join(arg.text_dir, "link_shopee.txt")
     chrome_options = build_chrome_options()
@@ -171,8 +164,6 @@ def main():
     restaurant_df, review_df = get_data(links, arg.restaurant_id_start, arg.review_id_start, chrome_options)
 
     # Bước 3: Lưu theo định dạng D{số hiệu}.csv / C{số hiệu}.csv
-    d_path = os.path.join(arg.output_dir, "D", f"D{arg.output_index}.csv")
-    c_path = os.path.join(arg.output_dir, "C", f"C{arg.output_index}.csv")
     restaurant_df.to_csv(d_path, index=False, encoding="utf-8-sig")
     review_df.to_csv(c_path, index=False, encoding="utf-8-sig")
     log.info(f"Saved {len(restaurant_df)} restaurants -> {d_path}")

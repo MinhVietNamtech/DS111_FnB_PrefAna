@@ -186,11 +186,13 @@ def get_links(area_url, max_links=300):
 parser = argparse.ArgumentParser()
 parser.add_argument("--foody_url", type=str, default="https://www.foody.vn/an-giang/food/dia-diem?q=m%C3%AC+cay&ss=header_search_form")
 parser.add_argument("--limit", type=int, default=300)
-parser.add_argument("--output_index", type=int, default=np.random.randint(0,100))
+parser.add_argument("--output_index", type=int, default=None,
+                    help="Số hiệu file đầu ra D/C (mặc định: số tiếp theo chưa dùng trong output_dir/D)")
+parser.add_argument("--overwrite", action="store_true", help="Cho phép ghi đè file D/C đã tồn tại")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "data"))  # notebooks/data
+DATA_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "..", "FnB"))  # <thư mục dự án>/FnB
 parser.add_argument("--output_dir", type=str, default=os.path.join(DATA_DIR, "data_raw", "foody_csv"))
-parser.add_argument("--text_dir", type=str, default=os.path.join(DATA_DIR, "data_raw", "text_dir"))
+parser.add_argument("--text_dir", type=str, default=os.path.join(DATA_DIR, "data_raw", "txt"))
 parser.add_argument("--max_workers", type=int, default=6)
 parser.add_argument("--driver_pool", type=int, default=6)
 
@@ -199,9 +201,20 @@ MAX_WORKERS  = arg.max_workers     # Số luồng scrape song song
 DRIVER_POOL  = arg.driver_pool      # Số driver tái sử dụng (= MAX_WORKERS)
 OUTPUT_DIR   = arg.output_dir
 TXT_DIR      = arg.text_dir
+
+# Số hiệu file đầu ra: mặc định lấy số tiếp theo chưa dùng để không ghi đè dữ liệu gốc trong FnB
+_d_dir = os.path.join(OUTPUT_DIR, "D")
+_used = [int(f[1:-4]) for f in os.listdir(_d_dir) if f.startswith("D") and f.endswith(".csv") and f[1:-4].isdigit()] if os.path.isdir(_d_dir) else []
+if arg.output_index is None:
+    arg.output_index = max(_used, default=0) + 1
     
 if __name__ == "__main__":
     from foody_opt_v14 import ensure_foody_cookies, run_parallel_scraper_with_checkpoint
+
+    if arg.output_index in _used and not arg.overwrite:
+        log.error(f"D{arg.output_index}.csv đã có trong {_d_dir}. Chọn --output_index khác hoặc thêm --overwrite.")
+        exit(1)
+    log.info(f"File đầu ra: D{arg.output_index}.csv / C{arg.output_index}.csv trong {OUTPUT_DIR}")
 
     get_links(arg.foody_url, max_links=arg.limit)
 

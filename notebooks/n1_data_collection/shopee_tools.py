@@ -15,6 +15,9 @@ from datetime import datetime
 import pickle
 import time
 
+# Thư mục dữ liệu ShopeeFood của dự án (<thư mục dự án>/FnB/data_raw/shopee_csv), không phụ thuộc thư mục đang chạy
+SHOPEE_CSV_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "FnB", "data_raw", "shopee_csv"))
+
 # Write file txt function
 def write_file_txt(filename, list_data):
     try:
@@ -107,8 +110,8 @@ def get_data(list_link, restaurantid_start, reviewid_start, chrome_options):
     list_links = list_link
     if restaurant_id == 1:
         # This wipes the file completely
-        open('../../data/data_raw/shopee_csv/Dtmp.csv', 'w').close()
-        open('../../data/data_raw/shopee_csv/Ctmp.csv', 'w').close()
+        open(f'{SHOPEE_CSV_DIR}/Dtmp.csv', 'w').close()
+        open(f'{SHOPEE_CSV_DIR}/Ctmp.csv', 'w').close()
 
     for link in list_links:
         print(f"current: {restaurant_id}")
@@ -400,15 +403,15 @@ def get_data(list_link, restaurantid_start, reviewid_start, chrome_options):
         unit_c = pd.DataFrame({'UserID': reviewid_lst[-1:],'User':user_review_lst[-1:], 'Review Time' : time_review_lst[-1:], 'Rating (10)' : rate_review_lst[-1:], 'Comment' : comment_review_lst[-1:], 'RestaurantID': restaurant_review_lst[-1:]})
         
         # Ghi vào file tạm để lưu dữ liệu đã cào được
-        if os.path.exists("../../data/data_raw/shopee_csv/D/Dtmp.csv") and os.path.getsize("../../data/data_raw/shopee_csv/D/Dtmp.csv") > 0:
-            unit_d.to_csv("../../data/data_raw/shopee_csv/D/Dtmp.csv", mode='a', index=False, header=False)
+        if os.path.exists(f"{SHOPEE_CSV_DIR}/D/Dtmp.csv") and os.path.getsize(f"{SHOPEE_CSV_DIR}/D/Dtmp.csv") > 0:
+            unit_d.to_csv(f"{SHOPEE_CSV_DIR}/D/Dtmp.csv", mode='a', index=False, header=False)
         else:
-            unit_d.to_csv("../../data/data_raw/shopee_csv/D/Dtmp.csv", index=False)
+            unit_d.to_csv(f"{SHOPEE_CSV_DIR}/D/Dtmp.csv", index=False)
 
-        if os.path.exists("../../data/data_raw/shopee_csv/C/Ctmp.csv") and os.path.getsize("../../data/data_raw/shopee_csv/C/Ctmp.csv") > 0:
-            unit_c.to_csv("../../data/data_raw/shopee_csv/C/Ctmp.csv", mode='a', encoding='utf-8-sig', index=False, header=False)
+        if os.path.exists(f"{SHOPEE_CSV_DIR}/C/Ctmp.csv") and os.path.getsize(f"{SHOPEE_CSV_DIR}/C/Ctmp.csv") > 0:
+            unit_c.to_csv(f"{SHOPEE_CSV_DIR}/C/Ctmp.csv", mode='a', encoding='utf-8-sig', index=False, header=False)
         else:
-            unit_c.to_csv("../../data/data_raw/shopee_csv/C/Ctmp.csv", encoding='utf-8-sig', index=False)
+            unit_c.to_csv(f"{SHOPEE_CSV_DIR}/C/Ctmp.csv", encoding='utf-8-sig', index=False)
 
 
     # Create dataframe
@@ -417,9 +420,9 @@ def get_data(list_link, restaurantid_start, reviewid_start, chrome_options):
                                    ,'Has_Online_delivery': has_onl, 'Has_Table_booking': has_table_book, 'Has_Wifi': has_wifi, 'Price' : price_lst, 'Product_quality(10)': quality_lst, 'Serving_quality(10)': serve_lst
                                    ,'Interior_design(10)': space_lst, 'Average_rating(5)':avg_rating, 'Total votes': total_rates
                                     })
-    restaurant_df = pd.read_csv("../../data/data_raw/shopee_csv/D/Dtmp.csv")
+    restaurant_df = pd.read_csv(f"{SHOPEE_CSV_DIR}/D/Dtmp.csv")
 
-    review_df = pd.read_csv("../../data/data_raw/shopee_csv/C/Ctmp.csv", encoding='utf-8-sig')
+    review_df = pd.read_csv(f"{SHOPEE_CSV_DIR}/C/Ctmp.csv", encoding='utf-8-sig')
         
     driver.close()
     return restaurant_df, review_df

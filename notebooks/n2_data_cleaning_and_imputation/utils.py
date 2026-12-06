@@ -41,8 +41,8 @@ def calculate_style_frequencies(df, column_name='Style'):
 
 # Hàm kết hợp dữ liệu từ file shopee và foody (nếu có) và tạo thêm cột cần thiết
 def combine_shopee_foody(shopee_idx: int = None, foody_idx: int = None,
-                         shopee_dir: str = "../data/data_raw/shopee_csv",
-                         foody_dir: str = "../data/data_raw/foody_csv"):
+                         shopee_dir: str = "../FnB/data_raw/shopee_csv",
+                         foody_dir: str = "../FnB/data_raw/foody_csv"):
     '''
     Kết hợp dữ liệu từ foody và shopee sau khi đã tính điểm bình luận
     Tạo thêm cột Foody_points(5) và Shopee_points(5)
