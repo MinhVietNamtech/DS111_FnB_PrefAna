@@ -1,0 +1,53 @@
+﻿feature,group,group_vi,kind
+Latitude,Location,Vị trí địa lý,continuous
+Longitude,Location,Vị trí địa lý,continuous
+Min_Price,Pricing,Giá & phân khúc giá,continuous + binary
+Max_Price,Pricing,Giá & phân khúc giá,continuous + binary
+Price_range,Pricing,Giá & phân khúc giá,continuous + binary
+Same_Min_Max,Pricing,Giá & phân khúc giá,continuous + binary
+Avg_open_hour,Operating hours,Thời gian hoạt động,continuous + binary
+Avg_close_hour,Operating hours,Thời gian hoạt động,continuous + binary
+Avg_open_duration,Operating hours,Thời gian hoạt động,continuous + binary
+Is_open_after_22,Operating hours,Thời gian hoạt động,continuous + binary
+Is_open_weekend,Operating hours,Thời gian hoạt động,continuous + binary
+Cuisines_MainDish,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Beverage,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Dessert,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Snack,Menu composition,Cơ cấu thực đơn,count
+Cuisines_VarietyScore,Menu composition,Cơ cấu thực đơn,count
+Is_Vegetarian,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+Is_Healthy,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+Has_Online_delivery,Services & amenities,Dịch vụ & tiện ích,binary
+Has_Table_booking,Services & amenities,Dịch vụ & tiện ích,binary
+Has_Wifi,Services & amenities,Dịch vụ & tiện ích,binary
+Style_Vietnamese,Vietnamese cuisine,Ẩm thực Việt,binary
+Style_Asian,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Chinese,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Japanese,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Korean,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Taiwanese,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Thai,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Filipino,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Malaysian,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Cambodian,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Singaporean,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_American,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_European,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_French,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_German,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Italian,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Spanish,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_International,International / other styles,Phong cách quốc tế / khác,binary
+Style_Other,International / other styles,Phong cách quốc tế / khác,binary
+Type_quán ăn,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_quán cơm văn phòng,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_ăn vặt/vỉa hè,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_khu ẩm thực,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_nhà hàng,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_nhà hàng sang trọng,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_buffet,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_quán nhậu,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_café/dessert,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Type_tiệm bánh,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Type_shop online,Online / other type,Bán online / loại hình khác,binary
+Type_Other,Online / other type,Bán online / loại hình khác,binary

@@ -68,7 +68,7 @@ warnings.filterwarnings("ignore")
 # ─── Đường dẫn mặc định ───────────────────────────────────────────────────────
 REPO_DIR = NOTEBOOKS_DIR.parent                                   # DS108.Q21/
 SOURCE_RAW = REPO_DIR / "FnB" / "data_raw"                        # dữ liệu gốc của đồ án (chỉ đọc)
-OUT_DIR = NOTEBOOKS_DIR / "data"                                  # nơi ghi mọi kết quả
+OUT_DIR = REPO_DIR / "FnB"                                  # nơi ghi mọi kết quả
 OUT_RAW = OUT_DIR / "data_raw"
 OUT_PROCESSED = OUT_DIR / "data_processed"
 ARTIFACT_PATH = OUT_DIR / "artifacts" / "preprocessor.joblib"

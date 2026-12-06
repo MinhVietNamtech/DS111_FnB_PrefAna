@@ -1,0 +1,53 @@
+﻿feature,shap_low,shap_moderate,shap_high,shap_total,gain,group,group_vi,kind
+Latitude,0.14653544,0.14683214,0.07326335,0.3666309,15397.390625,Location,Vị trí địa lý,continuous
+Longitude,0.12952705,0.07417476,0.09070658,0.29440838,14712.1279296875,Location,Vị trí địa lý,continuous
+Min_Price,0.06000648,0.046027094,0.11595709,0.22199067,10119.3603515625,Pricing,Giá & phân khúc giá,continuous + binary
+Cuisines_MainDish,0.090046495,0.024079053,0.08819904,0.2023246,4600.5126953125,Menu composition,Cơ cấu thực đơn,count
+Price_range,0.08639618,0.044089902,0.06366126,0.19414735,9672.0498046875,Pricing,Giá & phân khúc giá,continuous + binary
+Has_Wifi,0.010516348,0.07023335,0.10138206,0.18213177,3283.064697265625,Services & amenities,Dịch vụ & tiện ích,binary
+Max_Price,0.04385207,0.08498726,0.037394628,0.16623396,11274.0107421875,Pricing,Giá & phân khúc giá,continuous + binary
+Type_quán ăn,0.0080763325,0.08336797,0.04743977,0.13888407,2311.4873046875,Casual & street dining,Quán bình dân & ăn vặt,binary
+Avg_close_hour,0.048887223,0.020040544,0.05014407,0.119071834,5639.43017578125,Operating hours,Thời gian hoạt động,continuous + binary
+Style_Chinese,0.025924016,0.03450668,0.057228435,0.11765913,2288.762451171875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Taiwanese,0.012920088,0.031611405,0.057030797,0.10156229,2644.74169921875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Is_open_weekend,0.021109799,0.010622873,0.057992175,0.089724846,1968.9072265625,Operating hours,Thời gian hoạt động,continuous + binary
+Avg_open_hour,0.03856012,0.021068307,0.02792642,0.08755485,4872.96923828125,Operating hours,Thời gian hoạt động,continuous + binary
+Avg_open_duration,0.033880834,0.019287722,0.027323693,0.08049225,5607.33740234375,Operating hours,Thời gian hoạt động,continuous + binary
+Cuisines_Beverage,0.021019816,0.033414334,0.025030756,0.079464905,2934.60595703125,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Snack,0.03713715,0.02442995,0.016936665,0.078503765,2420.965087890625,Menu composition,Cơ cấu thực đơn,count
+Style_Vietnamese,0.010769727,0.016171185,0.034097854,0.061038766,2009.3682861328125,Vietnamese cuisine,Ẩm thực Việt,binary
+Cuisines_VarietyScore,0.006557868,0.020654866,0.029620478,0.056833215,1969.833984375,Menu composition,Cơ cấu thực đơn,count
+Style_Asian,0.0106861815,0.012704346,0.032132566,0.055523094,1511.9251708984375,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_café/dessert,0.016318215,0.011005457,0.009335339,0.03665901,736.1378173828125,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Style_Thai,0.0025896013,0.017925287,0.015002461,0.03551735,1289.3385009765625,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_tiệm bánh,0.00540539,0.0043027424,0.023720913,0.033429045,874.7281494140625,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Cuisines_Dessert,0.013170502,0.013927349,0.0055228155,0.03262067,930.72509765625,Menu composition,Cơ cấu thực đơn,count
+Is_open_after_22,0.0026783717,0.021474207,0.0064133927,0.030565972,471.5443420410156,Operating hours,Thời gian hoạt động,continuous + binary
+Type_ăn vặt/vỉa hè,0.0012910533,0.0066003622,0.020964144,0.028855558,548.7633056640625,Casual & street dining,Quán bình dân & ăn vặt,binary
+Has_Online_delivery,0.0062671285,0.00967587,0.0096694315,0.025612429,1189.5054931640625,Services & amenities,Dịch vụ & tiện ích,binary
+Has_Table_booking,0.009351434,0.011477365,0.0034022427,0.02423104,885.6590576171875,Services & amenities,Dịch vụ & tiện ích,binary
+Type_nhà hàng,0.002681384,0.014375614,0.005406978,0.022463975,579.5655517578125,Full-service dining,Nhà hàng & quán nhậu,binary
+Style_Korean,0.009598071,0.0034887423,0.0015076249,0.014594438,615.2533569335938,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_buffet,0.009414368,0.00066437386,0.0037569897,0.013835732,330.2884216308594,Full-service dining,Nhà hàng & quán nhậu,binary
+Style_American,0.006116022,0.0020306776,0.004722083,0.0128687825,529.8524169921875,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Japanese,0.0029983958,0.008229645,0.0010465564,0.012274597,306.4403381347656,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_Other,0.0030523476,0.00037018486,0.007941674,0.011364207,327.7627258300781,Online / other type,Bán online / loại hình khác,binary
+Style_European,0.0063690427,0.002562429,0.0019106475,0.010842119,308.7392272949219,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Cambodian,0.0,0.005153418,0.0036238052,0.0087772235,236.600341796875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_shop online,0.0021551275,0.00059432484,0.0055481573,0.008297609,221.97410583496094,Online / other type,Bán online / loại hình khác,binary
+Style_Filipino,0.0004869137,0.003555116,0.0033153784,0.0073574083,177.46853637695312,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Other,0.0013170298,0.0008161699,0.004925712,0.007058912,232.0952606201172,International / other styles,Phong cách quốc tế / khác,binary
+Style_Italian,0.0006889031,0.0009328594,0.005175865,0.0067976275,217.18934631347656,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Singaporean,0.0018684247,0.0017252164,0.0016993857,0.0052930266,238.1068115234375,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_quán nhậu,0.000122062236,0.00049268,0.0018576896,0.0024724319,135.85679626464844,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_nhà hàng sang trọng,0.0011430717,0.00017114251,0.0006618353,0.0019760495,49.32467269897461,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_quán cơm văn phòng,0.00024922483,0.00033007955,0.0012105507,0.0017898551,176.8008270263672,Casual & street dining,Quán bình dân & ăn vặt,binary
+Same_Min_Max,0.0012917155,0.00022412975,7.350837e-05,0.0015893537,47.40631866455078,Pricing,Giá & phân khúc giá,continuous + binary
+Is_Vegetarian,0.00020531917,4.6949706e-05,0.0010587196,0.0013109884,38.47142791748047,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+Style_International,0.0007554525,9.393475e-05,0.00044222196,0.0012916093,53.48508071899414,International / other styles,Phong cách quốc tế / khác,binary
+Type_khu ẩm thực,9.091815e-05,0.0009048976,0.00012233641,0.0011181522,46.06232833862305,Casual & street dining,Quán bình dân & ăn vặt,binary
+Style_French,0.00017886143,9.668031e-05,0.00066728564,0.0009428274,38.64072799682617,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Malaysian,0.00012924623,0.0,0.0006656153,0.0007948615,29.283937454223633,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_German,0.0,0.0,0.0,0.0,0.0,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Spanish,0.0,0.0,0.0,0.0,0.0,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Is_Healthy,0.0,0.0,0.0,0.0,0.0,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary

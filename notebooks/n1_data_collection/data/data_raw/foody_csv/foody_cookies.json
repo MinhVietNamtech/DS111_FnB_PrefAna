@@ -1,0 +1,180 @@
+[
+  {
+    "domain": ".foody.vn",
+    "expiry": 1830870640,
+    "httpOnly": false,
+    "name": "_ga",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "GA1.2.769026353.1796310641"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1804086641,
+    "httpOnly": false,
+    "name": "_gcl_au",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "1.1.236803746.1796310642"
+  },
+  {
+    "domain": "id.foody.vn",
+    "httpOnly": true,
+    "name": "__RequestVerificationToken",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": true,
+    "value": "gKUALdWpbtzvz0mWz0Wd9dzi7G7RuKjVCQdrnrMALvSbdhcTqNWwBi2rlK-RF_sv2I8DmSfMPUdAqvpAQE83i8mI-ak5nrIkd7GvdqhO1Qg1"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1830870641,
+    "httpOnly": false,
+    "name": "_ga_6M8E625L9H",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "GS2.2.s1796310641$o1$g0$t1796310641$j60$l0$h0"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1830870641,
+    "httpOnly": false,
+    "name": "__utma",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "257500956.769026353.1796310641.1796310641.1796310641.1"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1796312441,
+    "httpOnly": false,
+    "name": "__utmb",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "257500956.1.10.1796310641"
+  },
+  {
+    "domain": ".foody.vn",
+    "httpOnly": false,
+    "name": "__utmc",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "257500956"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1796310700,
+    "httpOnly": false,
+    "name": "_gat_ads",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "1"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1827846631,
+    "httpOnly": false,
+    "name": "gcat",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "food"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1827846627,
+    "httpOnly": false,
+    "name": "flg",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "vn"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1827846631,
+    "httpOnly": false,
+    "name": "floc",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "218"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1796397040,
+    "httpOnly": false,
+    "name": "_gid",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "GA1.2.1619399238.1796310641"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1796310700,
+    "httpOnly": false,
+    "name": "_gat",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "1"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1804086640,
+    "httpOnly": false,
+    "name": "_fbp",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "fb.1.1796310640593.79044914923332866"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1812078641,
+    "httpOnly": false,
+    "name": "__utmz",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "257500956.1796310641.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none)"
+  },
+  {
+    "domain": "id.foody.vn",
+    "expiry": 1830870658,
+    "httpOnly": true,
+    "name": "ID_FOODY.AUTH.UDID",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": true,
+    "value": "2b22d583-f237-4919-a8bf-6decbe143c79"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1796311241,
+    "httpOnly": false,
+    "name": "__utmt_UA-33292184-1",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": false,
+    "value": "1"
+  },
+  {
+    "domain": ".foody.vn",
+    "expiry": 1798902658,
+    "httpOnly": true,
+    "name": "ID_FOODY.AUTH",
+    "path": "/",
+    "sameSite": "Lax",
+    "secure": true,
+    "value": "761439A8C43A82FEBF5588C0AADE5ACDCF54C8A742B0FA2237D4EDD379B62A110BA07271468D451BBFB448502A04D8AA7764B57F1E3311145DC5F8E54108B057E7191055D6B4AC514A8348A4B0093AF3C579CD830988E5517A0BA3B541CD0488137DF6826E0AD7555FB36945FC49B90C79261AE36901581D6259010BAA3B30B19207D5DE9B9B8953B75507E586F56218098A8E0E729E6DD836B6BCE8D19A8BFBA03C3ACBD1EF552F0F7D9CED86220B4812C0E8DA7C6612A48058EA3020B205BC1560F7420A437F1ACE792E13970674499AF3494DA4353A5840EFAFB5C620BCF38E0B408694DF5CABA832BE70DECC0303D1399261D14517583A49E23FCEFAAD733A421FF9DCEA2370160ABEB1F8FAF15C"
+  }
+]
