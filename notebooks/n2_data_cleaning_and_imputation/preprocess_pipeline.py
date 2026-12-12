@@ -27,7 +27,7 @@ from n2_data_cleaning_and_imputation.imputation import (
 from n2_data_cleaning_and_imputation.feature_engineering import (
     parse_address, create_price_features, extract_style_dish_map, encode_style,
     extract_cuisine_features, extract_type_price_map, encode_type, create_opening_hour_features,
-    encode_binary_columns, modify_Type, DAY_COLS, BINARY_COLS,
+    encode_binary_columns, modify_Type, AddressEncoder, DAY_COLS, BINARY_COLS,
 )
 from n2_data_cleaning_and_imputation.utils import (
     drop_selected_columns, label_annotating, LabelProcessor, combine_shopee_foody,
@@ -65,7 +65,7 @@ TEXT_COLS = ["Restaurant Name", "Address", "Type", "Cuisines", "Style", *DAY_COL
 DROP_COLS = [
     "RestaurantID", "Restaurant Name", "Address", "Type", "Cuisines", *DAY_COLS, "Style",
     "Product_quality(10)", "Serving_quality(10)", "Interior_design(10)",
-    "Price", "City", "District", "Local_address",
+    "Price", "City", "District", "Local_address", "Ward", "Street", "Location_number",
 ]
 # Nhóm cột theo kiểu phân phối để scaling (như notebook)
 COLS_SKEW = ["Avg_open_duration", "Avg_close_hour", "Avg_open_hour", "Cuisines_MainDish",
@@ -310,6 +310,10 @@ class FnBPreprocessor:
         if missing_bin.sum() > 0:
             tqdm.write(f"[!] Giá trị tiện ích không hợp lệ/thiếu được gán 0: {missing_bin[missing_bin > 0].to_dict()}")
             df[BINARY_COLS] = df[BINARY_COLS].fillna(0)
+
+        if fit:
+            self.address_encoder = AddressEncoder().fit(df)
+        df = self.address_encoder.transform(df)
 
         step("Tọa độ & tiện ích")
         info = df[["Restaurant Name", "City", "District", "Type", "Style", "Cuisines", "Min_Price",

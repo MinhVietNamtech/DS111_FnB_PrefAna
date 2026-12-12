@@ -1,8 +1,9 @@
 import numpy as np
 import pandas as pd
 import re
+import unicodedata
 from transformers import pipeline
-from sklearn.preprocessing import MultiLabelBinarizer
+from sklearn.preprocessing import MultiLabelBinarizer, OneHotEncoder
 from collections import Counter, defaultdict
 from itertools import combinations
 from n2_data_cleaning_and_imputation.cleaning import normalize_districts
@@ -147,16 +148,82 @@ def encode_binary_columns(df, binary_cols=None):
 
     return df
 
+EMPTY_ADDRESS = {"Location_number": None, "Street": None, "Ward": None,
+                 "District": None, "Prefecture_City": None}
+
+WARD_RE     = re.compile(r"^(?:phường|xã|thị trấn|p\.|x\.|t\.?t\.?)\s*", re.I)
+DISTRICT_RE = re.compile(r"^(?:quận|huyện|thị xã|thành phố|tp\.)\s*", re.I)
+CITY_RE     = re.compile(r"^(?:thành phố|tỉnh|tp\.)\s*", re.I)
+JUNK_RE     = re.compile(r"^(?:(?:tầng|lầu|lô|căn|tòa|toà|chung cư|khu|tổ|ấp)\b|kp\.)", re.I)
+LEAD_JUNK   = re.compile(r"^(?:đối diện|gần|cạnh)\s+", re.I)
+ROAD_IN_SEG = re.compile(r"\b(đường\s+.+)$", re.I)
+NUM_RE      = re.compile(r"^(?:số\s+)?(?P<num>[A-Z]{0,2}\d[\w/]*(?:\s*-\s*\d[\w/]*)?)\s+(?P<rest>.+)$", re.I)
+TRAIL_JUNK  = re.compile(r"\s+(?:tổ|khu phố|kp\.?|ấp)\b.*$", re.I)
+
+def parse_address_text(addr):
+    out = EMPTY_ADDRESS.copy()
+    if not isinstance(addr, str) or not addr.strip():
+        return out
+    addr = unicodedata.normalize("NFC", addr).strip().rstrip(".")
+    parts = [p.strip() for p in addr.split(",") if p.strip()]
+
+    # 1) right to left: city, then district
+    if parts:
+        out["Prefecture_City"] = CITY_RE.sub("", parts.pop()).strip()
+    if parts:
+        out["District"] = DISTRICT_RE.sub("", parts.pop()).strip()
+
+    # 2) ward = last segment with a ward prefix; everything before it is street info
+    for i in range(len(parts) - 1, -1, -1):
+        if WARD_RE.match(parts[i]):
+            out["Ward"] = WARD_RE.sub("", parts[i]).strip()
+            parts = parts[:i]
+            break
+
+    # 3) street = last non-junk segment; number from it, or from the nearest earlier segment
+    cands = [LEAD_JUNK.sub("", p) for p in parts if not JUNK_RE.match(p)]
+    if not cands:
+        for p in reversed(parts):          # e.g. "Lô 0.12 CC Bình Phú 1 Đường Số 20"
+            m = ROAD_IN_SEG.search(p)
+            if m:
+                out["Street"] = m.group(1)
+                break
+        return out
+    street_seg = cands[-1]
+    m = NUM_RE.match(street_seg)
+    if m:
+        out["Location_number"] = m["num"]
+        out["Street"] = TRAIL_JUNK.sub("", m["rest"]).strip() or None
+    else:
+        out["Street"] = street_seg
+        for p in reversed(cands[:-1]):
+            m = NUM_RE.match(p)
+            if m:
+                out["Location_number"] = m["num"]
+                break
+    return out
+
+def clean_ward(ward):
+    if not isinstance(ward, str):
+        return None
+    ward = re.sub(r"\s*\(.*$", "", ward).strip(" .")
+    return re.sub(r"^0+(?=\d+$)", "", ward) or None
+
 # Hàm trích xuất địa chỉ
 def parse_address(combined_df):
-    add_df = combined_df[["Address"]].copy()
-    add_df['Address'] = add_df['Address'].fillna("___") # Thay "___" cho giá trị thiếu để dễ xử lý sau
-    City = [row.split(', ')[-1] for row in add_df['Address']]
-    District = [row.split(', ')[len(row.split(', ')) - 2] for row in add_df['Address']]
-    Local_address = [(', '.join(row.split(', ')[:(len(row.split(', ')) - 2)])).strip() for row in add_df['Address']]
-    combined_df['City'] = City
-    combined_df['District'] = District
-    combined_df['Local_address'] = Local_address
+    parsed = pd.DataFrame(combined_df["Address"].apply(parse_address_text).tolist(),
+                          columns=list(EMPTY_ADDRESS), index=combined_df.index, dtype=object)
+    parsed["Ward"] = parsed["Ward"].apply(clean_ward).astype(object)
+    parsed = parsed.apply(lambda col: col.str.lower() if col.notna().any() else col)
+    combined_df["City"] = parsed["Prefecture_City"].fillna("unknown")
+    combined_df["District"] = parsed["District"].fillna("unknown")
+    combined_df["Ward"] = parsed["Ward"]
+    combined_df["Street"] = parsed["Street"]
+    combined_df["Location_number"] = parsed["Location_number"]
+    combined_df["Local_address"] = [
+        ", ".join(p.strip() for p in a.split(",")[:-2] if p.strip()) if isinstance(a, str) else ""
+        for a in combined_df["Address"]
+    ]
 
     # Chuẩn hóa tên quận/huyện
     combined_df = normalize_districts(combined_df)
@@ -168,6 +235,37 @@ def parse_address(combined_df):
         .apply(lambda row: ', '.join(p for p in row if p.strip()).lower(), axis=1)
     )
     return combined_df
+
+###
+class AddressEncoder:
+    def __init__(self, min_frequency=10):
+        self.min_frequency = min_frequency
+
+    @staticmethod
+    def _keys(df):
+        city = df["City"].fillna("unknown").astype(str)
+        district = city + "|" + df["District"].fillna("unknown").astype(str)
+        ward = district + "|" + df["Ward"].fillna("unknown").astype(str)
+        return pd.DataFrame({"City": city, "District": district, "Ward": ward}, index=df.index)
+
+    def fit(self, df):
+        keys = self._keys(df)
+        self.city_encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False, dtype="int64")
+        self.city_encoder.fit(keys[["City"]])
+        self.district_encoder = OneHotEncoder(min_frequency=self.min_frequency, handle_unknown="infrequent_if_exist",
+                                              sparse_output=False, dtype="int64")
+        self.district_encoder.fit(keys[["District"]])
+        self.ward_freq = keys["Ward"].value_counts(normalize=True)
+        return self
+
+    def transform(self, df):
+        keys = self._keys(df)
+        parts = [df]
+        for col, encoder in [("City", self.city_encoder), ("District", self.district_encoder)]:
+            parts.append(pd.DataFrame(encoder.transform(keys[[col]]),
+                                      columns=encoder.get_feature_names_out([col]), index=df.index))
+        parts.append(keys["Ward"].map(self.ward_freq).fillna(0.0).astype(float).rename("Ward_freq"))
+        return pd.concat(parts, axis=1)
 
 # Hàm tách Giá bán
 def parse_price_value(value):
