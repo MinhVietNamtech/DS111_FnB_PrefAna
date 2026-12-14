@@ -223,7 +223,7 @@ class FnBPreprocessor:
 
         # ---- III. Data Cleaning ----
         df = normalize_categorical_columns(df, df.columns)            # chuẩn hóa định dạng chữ
-        df = parse_address(df)                                        # tách Local_address, District, City
+        df = parse_address(df)                                        # tách City, District, Ward, Street, Location_number, Local_address
         step("Chuẩn hóa & tách địa chỉ")
         before = df
         df = remove_excluded_types(df, col="Type")                    # bỏ loại hình ngoài F&B

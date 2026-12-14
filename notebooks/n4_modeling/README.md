@@ -6,7 +6,7 @@ Huấn luyện **XGBoost** dự đoán `preference_level` (low / moderate / high
 
 1. Tối ưu siêu tham số bằng `RandomizedSearchCV` (Stratified 5-fold, chỉ số macro-F1) trên tập train.
 2. Dự đoán và đánh giá trên tập test: accuracy, precision, recall, F1, ma trận nhầm lẫn.
-3. Tính mức đóng góp của từng đặc trưng (SHAP có sẵn trong XGBoost) và cộng theo **14 nhóm đặc trưng**.
+3. Tính mức đóng góp của từng đặc trưng (SHAP có sẵn trong XGBoost) và cộng theo **15 nhóm đặc trưng**.
 
 ### Cài đặt và chạy (từ thư mục `notebooks/`)
 
@@ -35,6 +35,6 @@ python n4_modeling/train_xgboost.py --train <file.csv> --test <file.csv> --n_ite
 
 ### Nhóm đặc trưng
 
-Location · Pricing · Operating hours · Menu composition · Dietary focus · Services & amenities · Vietnamese cuisine · Asian cuisines · Western cuisines · International / other styles · Casual & street dining · Full-service dining · Café & bakery · Online / other type.
+Location · Administrative area · Pricing · Operating hours · Menu composition · Dietary focus · Services & amenities · Vietnamese cuisine · Asian cuisines · Western cuisines · International / other styles · Casual & street dining · Full-service dining · Café & bakery · Online / other type.
 
-Danh sách cột của từng nhóm nằm trong `FEATURE_GROUPS` ở đầu file. Nếu thêm cột mới vào dữ liệu, cần xếp cột đó vào một nhóm, nếu không script sẽ báo lỗi.
+Danh sách cột của từng nhóm nằm trong `FEATURE_GROUPS` ở đầu file. Tên kết thúc bằng `*` là tiền tố: nhóm **Administrative area** gồm mọi cột `City_*`, `District_*` (số cột phụ thuộc dữ liệu train) cùng `Ward_freq`, `Has_ward`; nhóm **Location** chỉ còn tọa độ `Latitude`, `Longitude`. Nếu thêm cột mới vào dữ liệu, cần xếp cột đó vào một nhóm, nếu không script sẽ báo lỗi.

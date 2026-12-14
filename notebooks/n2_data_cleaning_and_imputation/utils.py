@@ -1,10 +1,13 @@
 import numpy as np
 import pandas as pd
 import re
+import unicodedata
 import warnings
 from collections import Counter, defaultdict
 from itertools import combinations
-from n2_data_cleaning_and_imputation.feature_engineering import duplicate_emoji_handling, calculate_foody_points
+from n2_data_cleaning_and_imputation.feature_engineering import (
+    duplicate_emoji_handling, calculate_foody_points, CITY_RE, DISTRICT_RE,
+)
 from n2_data_cleaning_and_imputation.cleaning import normalize_districts
 import math
 import matplotlib.pyplot as plt
@@ -236,20 +239,15 @@ def load_quota_from_excel(excel_path, sheet_name='Giảm mẫu',
     # Bỏ hàng không có Quận hoặc Scaled (Tổng, Số mẫu, hàng trống)
     df = df[df[district_col].notna() & df[quota_col].notna()].copy()
     df = df[df[district_col].astype(str).str.strip() != '']
-    # Bỏ đơn vị hành chính cho quận
-    df = normalize_districts(df, district_col=district_col)
+    # Chuẩn hoá khóa giống parse_address để khớp với cột City/District của dữ liệu:
+    # NFC, bỏ tiền tố hành chính ('tp.', 'tỉnh', 'quận', 'huyện', ...), chữ thường.
+    # Ví dụ: ('TP. HCM', 'Quận 1') -> ('hcm', '1'); ('Bình Dương', 'Thành phố Dĩ An') -> ('bình dương', 'dĩ an')
+    def _admin_key(value, prefix_re):
+        text = unicodedata.normalize("NFC", str(value)).strip()
+        return prefix_re.sub("", text).strip().lower()
 
-    # Chuẩn hoá lower + strip để match với df dữ liệu
-    # df['_city_key']     = df[city_col].astype(str).str.strip().str.lower()
-    df['_city_key'] = (
-        df[city_col].astype(str)
-            .str.strip()
-            .str.lower()
-            .str.replace('.', '', regex=False)   # bỏ dấu chấm
-            .str.split()                          # tách theo khoảng trắng
-            .str.join('')                        # nối lại 1 space (loại double space)
-        )
-    df['_district_key'] = df[district_col].astype(str).str.strip().str.lower()
+    df['_city_key']     = df[city_col].map(lambda v: _admin_key(v, CITY_RE))
+    df['_district_key'] = df[district_col].map(lambda v: _admin_key(v, DISTRICT_RE))
     df['_quota']        = df[quota_col].astype(int)
     quota = dict(zip(
         zip(df['_city_key'], df['_district_key']),

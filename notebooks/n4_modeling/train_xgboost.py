@@ -37,9 +37,13 @@ RANDOM_STATE = 42
 
 # ─── Nhóm đặc trưng theo đặc điểm ─────────────────────────────────────────────
 # (tên nhóm, mô tả tiếng Việt, kiểu dữ liệu, danh sách cột)
+# Tên cột kết thúc bằng "*" là tiền tố: "City_*" gồm mọi cột one-hot City_... do AddressEncoder tạo
+# (số cột District_... phụ thuộc dữ liệu train nên không liệt kê cố định).
 FEATURE_GROUPS = [
-    ("Location", "Vị trí địa lý", "continuous",
+    ("Location", "Vị trí địa lý (tọa độ)", "continuous",
      ["Latitude", "Longitude"]),
+    ("Administrative area", "Đơn vị hành chính (tỉnh, quận, phường)", "binary + continuous",
+     ["City_*", "District_*", "Ward_freq", "Has_ward"]),
     ("Pricing", "Giá & phân khúc giá", "continuous + binary",
      ["Min_Price", "Max_Price", "Price_range", "Same_Min_Max"]),
     ("Operating hours", "Thời gian hoạt động", "continuous + binary",
@@ -83,10 +87,21 @@ PARAM_DIST = {
 }
 
 
+def _expand(patterns, columns):
+    """Đổi danh sách tên cột / tiền tố ('City_*') thành các cột có thật trong dữ liệu."""
+    out = []
+    for p in patterns:
+        if p.endswith("*"):
+            out += [c for c in columns if c.startswith(p[:-1])]
+        elif p in columns:
+            out.append(p)
+    return out
+
+
 def feature_group_table(columns):
     """Bảng cột -> nhóm; báo lỗi nếu có cột chưa được xếp nhóm hoặc xếp 2 lần."""
     rows = [{"feature": f, "group": g, "group_vi": vi, "kind": kind}
-            for g, vi, kind, feats in FEATURE_GROUPS for f in feats if f in columns]
+            for g, vi, kind, feats in FEATURE_GROUPS for f in _expand(feats, columns)]
     table = pd.DataFrame(rows)
     missing = [c for c in columns if c not in set(table["feature"])]
     dup = table["feature"][table["feature"].duplicated()].tolist()
