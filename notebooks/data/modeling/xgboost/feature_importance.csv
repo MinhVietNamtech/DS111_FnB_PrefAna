@@ -1,53 +1,122 @@
 ﻿feature,shap_low,shap_moderate,shap_high,shap_total,gain,group,group_vi,kind
-Latitude,0.14653544,0.14683214,0.07326335,0.3666309,15397.390625,Location,Vị trí địa lý,continuous
-Longitude,0.12952705,0.07417476,0.09070658,0.29440838,14712.1279296875,Location,Vị trí địa lý,continuous
-Min_Price,0.06000648,0.046027094,0.11595709,0.22199067,10119.3603515625,Pricing,Giá & phân khúc giá,continuous + binary
-Cuisines_MainDish,0.090046495,0.024079053,0.08819904,0.2023246,4600.5126953125,Menu composition,Cơ cấu thực đơn,count
-Price_range,0.08639618,0.044089902,0.06366126,0.19414735,9672.0498046875,Pricing,Giá & phân khúc giá,continuous + binary
-Has_Wifi,0.010516348,0.07023335,0.10138206,0.18213177,3283.064697265625,Services & amenities,Dịch vụ & tiện ích,binary
-Max_Price,0.04385207,0.08498726,0.037394628,0.16623396,11274.0107421875,Pricing,Giá & phân khúc giá,continuous + binary
-Type_quán ăn,0.0080763325,0.08336797,0.04743977,0.13888407,2311.4873046875,Casual & street dining,Quán bình dân & ăn vặt,binary
-Avg_close_hour,0.048887223,0.020040544,0.05014407,0.119071834,5639.43017578125,Operating hours,Thời gian hoạt động,continuous + binary
-Style_Chinese,0.025924016,0.03450668,0.057228435,0.11765913,2288.762451171875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Style_Taiwanese,0.012920088,0.031611405,0.057030797,0.10156229,2644.74169921875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Is_open_weekend,0.021109799,0.010622873,0.057992175,0.089724846,1968.9072265625,Operating hours,Thời gian hoạt động,continuous + binary
-Avg_open_hour,0.03856012,0.021068307,0.02792642,0.08755485,4872.96923828125,Operating hours,Thời gian hoạt động,continuous + binary
-Avg_open_duration,0.033880834,0.019287722,0.027323693,0.08049225,5607.33740234375,Operating hours,Thời gian hoạt động,continuous + binary
-Cuisines_Beverage,0.021019816,0.033414334,0.025030756,0.079464905,2934.60595703125,Menu composition,Cơ cấu thực đơn,count
-Cuisines_Snack,0.03713715,0.02442995,0.016936665,0.078503765,2420.965087890625,Menu composition,Cơ cấu thực đơn,count
-Style_Vietnamese,0.010769727,0.016171185,0.034097854,0.061038766,2009.3682861328125,Vietnamese cuisine,Ẩm thực Việt,binary
-Cuisines_VarietyScore,0.006557868,0.020654866,0.029620478,0.056833215,1969.833984375,Menu composition,Cơ cấu thực đơn,count
-Style_Asian,0.0106861815,0.012704346,0.032132566,0.055523094,1511.9251708984375,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Type_café/dessert,0.016318215,0.011005457,0.009335339,0.03665901,736.1378173828125,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
-Style_Thai,0.0025896013,0.017925287,0.015002461,0.03551735,1289.3385009765625,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Type_tiệm bánh,0.00540539,0.0043027424,0.023720913,0.033429045,874.7281494140625,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
-Cuisines_Dessert,0.013170502,0.013927349,0.0055228155,0.03262067,930.72509765625,Menu composition,Cơ cấu thực đơn,count
-Is_open_after_22,0.0026783717,0.021474207,0.0064133927,0.030565972,471.5443420410156,Operating hours,Thời gian hoạt động,continuous + binary
-Type_ăn vặt/vỉa hè,0.0012910533,0.0066003622,0.020964144,0.028855558,548.7633056640625,Casual & street dining,Quán bình dân & ăn vặt,binary
-Has_Online_delivery,0.0062671285,0.00967587,0.0096694315,0.025612429,1189.5054931640625,Services & amenities,Dịch vụ & tiện ích,binary
-Has_Table_booking,0.009351434,0.011477365,0.0034022427,0.02423104,885.6590576171875,Services & amenities,Dịch vụ & tiện ích,binary
-Type_nhà hàng,0.002681384,0.014375614,0.005406978,0.022463975,579.5655517578125,Full-service dining,Nhà hàng & quán nhậu,binary
-Style_Korean,0.009598071,0.0034887423,0.0015076249,0.014594438,615.2533569335938,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Type_buffet,0.009414368,0.00066437386,0.0037569897,0.013835732,330.2884216308594,Full-service dining,Nhà hàng & quán nhậu,binary
-Style_American,0.006116022,0.0020306776,0.004722083,0.0128687825,529.8524169921875,Western cuisines,Ẩm thực Âu - Mỹ,binary
-Style_Japanese,0.0029983958,0.008229645,0.0010465564,0.012274597,306.4403381347656,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Type_Other,0.0030523476,0.00037018486,0.007941674,0.011364207,327.7627258300781,Online / other type,Bán online / loại hình khác,binary
-Style_European,0.0063690427,0.002562429,0.0019106475,0.010842119,308.7392272949219,Western cuisines,Ẩm thực Âu - Mỹ,binary
-Style_Cambodian,0.0,0.005153418,0.0036238052,0.0087772235,236.600341796875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Type_shop online,0.0021551275,0.00059432484,0.0055481573,0.008297609,221.97410583496094,Online / other type,Bán online / loại hình khác,binary
-Style_Filipino,0.0004869137,0.003555116,0.0033153784,0.0073574083,177.46853637695312,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Style_Other,0.0013170298,0.0008161699,0.004925712,0.007058912,232.0952606201172,International / other styles,Phong cách quốc tế / khác,binary
-Style_Italian,0.0006889031,0.0009328594,0.005175865,0.0067976275,217.18934631347656,Western cuisines,Ẩm thực Âu - Mỹ,binary
-Style_Singaporean,0.0018684247,0.0017252164,0.0016993857,0.0052930266,238.1068115234375,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Type_quán nhậu,0.000122062236,0.00049268,0.0018576896,0.0024724319,135.85679626464844,Full-service dining,Nhà hàng & quán nhậu,binary
-Type_nhà hàng sang trọng,0.0011430717,0.00017114251,0.0006618353,0.0019760495,49.32467269897461,Full-service dining,Nhà hàng & quán nhậu,binary
-Type_quán cơm văn phòng,0.00024922483,0.00033007955,0.0012105507,0.0017898551,176.8008270263672,Casual & street dining,Quán bình dân & ăn vặt,binary
-Same_Min_Max,0.0012917155,0.00022412975,7.350837e-05,0.0015893537,47.40631866455078,Pricing,Giá & phân khúc giá,continuous + binary
-Is_Vegetarian,0.00020531917,4.6949706e-05,0.0010587196,0.0013109884,38.47142791748047,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
-Style_International,0.0007554525,9.393475e-05,0.00044222196,0.0012916093,53.48508071899414,International / other styles,Phong cách quốc tế / khác,binary
-Type_khu ẩm thực,9.091815e-05,0.0009048976,0.00012233641,0.0011181522,46.06232833862305,Casual & street dining,Quán bình dân & ăn vặt,binary
-Style_French,0.00017886143,9.668031e-05,0.00066728564,0.0009428274,38.64072799682617,Western cuisines,Ẩm thực Âu - Mỹ,binary
-Style_Malaysian,0.00012924623,0.0,0.0006656153,0.0007948615,29.283937454223633,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
-Style_German,0.0,0.0,0.0,0.0,0.0,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Min_Price,0.052062206,0.036587376,0.11814704,0.20679662,9090.390625,Pricing,Giá & phân khúc giá,continuous + binary
+Price_range,0.08731948,0.046441298,0.071421996,0.20518278,9090.9580078125,Pricing,Giá & phân khúc giá,continuous + binary
+Cuisines_MainDish,0.093270384,0.019170752,0.08995911,0.20240024,4024.0556640625,Menu composition,Cơ cấu thực đơn,count
+Longitude,0.0874013,0.034262322,0.075391546,0.19705516,9681.7978515625,Location,Vị trí địa lý (tọa độ),continuous
+Latitude,0.067532666,0.0643874,0.04682007,0.17874014,9831.19140625,Location,Vị trí địa lý (tọa độ),continuous
+Has_Wifi,0.01025591,0.07921475,0.08506744,0.1745381,2963.17626953125,Services & amenities,Dịch vụ & tiện ích,binary
+Max_Price,0.03881719,0.07455514,0.028561512,0.14193384,8825.6162109375,Pricing,Giá & phân khúc giá,continuous + binary
+Ward_freq,0.023650553,0.06060244,0.052895773,0.13714877,7068.92919921875,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_hcm,0.091039464,0.037233792,0.0018417126,0.13011496,2019.821533203125,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_quán ăn,0.005606154,0.072516024,0.04375842,0.12188059,2117.66064453125,Casual & street dining,Quán bình dân & ăn vặt,binary
+Style_Chinese,0.022581689,0.02933412,0.06379117,0.11570698,2456.2744140625,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Avg_close_hour,0.047898002,0.013492962,0.048094288,0.10948525,4797.81494140625,Operating hours,Thời gian hoạt động,continuous + binary
+District_hcm|bình thạnh,0.025065063,0.07493478,0.001991531,0.10199138,2007.444091796875,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Taiwanese,0.011820569,0.033458628,0.05248533,0.09776452,2703.99609375,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Is_open_weekend,0.022042671,0.007858574,0.06454122,0.094442464,2017.8817138671875,Operating hours,Thời gian hoạt động,continuous + binary
+Cuisines_Beverage,0.022458285,0.030139672,0.028042274,0.08064023,3007.8115234375,Menu composition,Cơ cấu thực đơn,count
+Avg_open_hour,0.03575462,0.01702134,0.02528127,0.07805723,4073.469482421875,Operating hours,Thời gian hoạt động,continuous + binary
+Cuisines_Snack,0.0353845,0.01808787,0.011809257,0.06528163,1946.073974609375,Menu composition,Cơ cấu thực đơn,count
+Avg_open_duration,0.026896939,0.013695836,0.024353418,0.06494619,4568.568359375,Operating hours,Thời gian hoạt động,continuous + binary
+Cuisines_VarietyScore,0.00624929,0.020565215,0.027244648,0.054059155,1896.16943359375,Menu composition,Cơ cấu thực đơn,count
+Has_ward,0.0128165055,0.007508658,0.032751366,0.053076528,768.9677734375,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Vietnamese,0.007565152,0.01628473,0.028185302,0.052035183,1773.4398193359375,Vietnamese cuisine,Ẩm thực Việt,binary
+Style_Asian,0.008460921,0.011098618,0.028154211,0.04771375,1318.29296875,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+District_hcm|gò vấp,0.0012276636,0.0036718985,0.03467252,0.039572082,838.6873168945312,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|12,0.026594061,0.009942082,0.0013092518,0.037845396,857.306640625,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_tiệm bánh,0.004406388,0.003825933,0.025718449,0.03395077,846.5053100585938,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Style_Thai,0.003539147,0.014972396,0.013089685,0.031601228,1122.2689208984375,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Cuisines_Dessert,0.011373501,0.012449244,0.0041316766,0.027954422,732.6600341796875,Menu composition,Cơ cấu thực đơn,count
+Has_Online_delivery,0.009916913,0.008013921,0.009936061,0.027866894,1191.9671630859375,Services & amenities,Dịch vụ & tiện ích,binary
+District_hcm|11,0.00024849118,0.014414524,0.010440057,0.025103072,554.80517578125,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_café/dessert,0.013575455,0.0057495805,0.0049631908,0.024288228,476.44097900390625,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Type_nhà hàng,0.00336524,0.0137753645,0.00708493,0.024225535,657.6456298828125,Full-service dining,Nhà hàng & quán nhậu,binary
+District_hcm|tân bình,0.0008471674,0.008034102,0.014425277,0.023306545,415.1431579589844,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_ăn vặt/vỉa hè,0.00084040704,0.005822439,0.015310725,0.02197357,438.5783996582031,Casual & street dining,Quán bình dân & ăn vặt,binary
+Has_Table_booking,0.009671226,0.008842359,0.0027223341,0.02123592,656.373779296875,Services & amenities,Dịch vụ & tiện ích,binary
+Is_open_after_22,0.0019986418,0.014560474,0.0044596773,0.021018794,379.6661071777344,Operating hours,Thời gian hoạt động,continuous + binary
+District_hcm|phú nhuận,0.00032566432,0.015255608,0.0037481722,0.019329444,295.2895812988281,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|1,0.010075365,0.0025691937,0.005462162,0.018106721,459.94097900390625,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|10,0.011072406,0.0004975181,0.0044326433,0.016002567,290.6018981933594,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Korean,0.00947518,0.0039924565,0.0017692163,0.015236853,588.8156127929688,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+District_hcm|tân phú,0.0035706467,0.0014946404,0.009905238,0.014970524,273.599853515625,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Japanese,0.0032510625,0.010713378,0.0005424981,0.014506939,304.4311218261719,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+District_bình dương|thủ dầu một,0.0013330363,0.0117417155,0.0007490756,0.013823828,185.69863891601562,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_American,0.0051165665,0.0014928543,0.006488491,0.013097912,633.8331298828125,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Type_buffet,0.009057762,0.0001692834,0.0036056947,0.01283274,327.64501953125,Full-service dining,Nhà hàng & quán nhậu,binary
+District_hcm|6,0.0043606865,0.0019004815,0.006423843,0.012685011,235.43389892578125,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|8,0.0089732995,0.0010038724,0.0011271171,0.011104289,216.62669372558594,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_Other,0.0038084853,0.00021539767,0.0059753987,0.009999282,271.66412353515625,Online / other type,Bán online / loại hình khác,binary
+City_cần thơ,0.0058968817,0.002606151,0.00050588266,0.009008915,199.89857482910156,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|long xuyên,0.00014278876,0.002553739,0.0053792293,0.008075757,294.39306640625,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_European,0.004857385,0.0020177988,0.001152789,0.008027973,268.8345642089844,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Cambodian,0.0,0.0050390363,0.0027237341,0.00776277,219.07862854003906,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+City_vũng tàu,0.0022199466,0.004212383,0.0012524287,0.0076847584,171.56153869628906,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|7,0.0048953225,0.0007905676,0.0012193098,0.0069052,160.2398681640625,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Italian,0.001308259,0.0007506182,0.004639039,0.006697916,197.76654052734375,Western cuisines,Ẩm thực Âu - Mỹ,binary
+District_hcm|bình chánh,0.00085548474,0.00062397885,0.004874896,0.0063543594,198.43728637695312,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|2,0.0,0.006200152,9.7640295e-05,0.0062977923,157.40306091308594,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_shop online,0.0023121093,0.00024203079,0.003566696,0.0061208364,170.0651092529297,Online / other type,Bán online / loại hình khác,binary
+Style_Other,0.00078954647,0.00066070387,0.0045241015,0.005974352,234.57081604003906,International / other styles,Phong cách quốc tế / khác,binary
+Style_Filipino,0.00015051666,0.0032285752,0.002281477,0.005660569,174.037353515625,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+City_bình dương,0.002295654,0.0010515127,0.0017572102,0.005104377,229.34288024902344,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_an giang,0.00039000658,0.0010393047,0.0034731675,0.004902479,175.83151245117188,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|thủ đức,0.0008993588,0.0019029191,0.0020919295,0.004894207,118.90476989746094,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|5,0.003916114,0.00016533266,0.0006053296,0.004686776,82.21531677246094,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|vũng tàu,0.0013036362,0.0018227289,0.0014261357,0.004552501,132.0525360107422,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|dĩ an,0.0015252244,0.0010458222,0.0015773318,0.0041483785,118.53734588623047,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|nhà bè,0.002673849,0.0,0.0013512179,0.0040250667,97.86614990234375,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|biên hòa,0.0007012618,0.0008139853,0.002280811,0.0037960582,165.75506591796875,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_đồng nai,0.00082997006,0.0012906608,0.0013679342,0.0034885649,128.64881896972656,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|ninh kiều,0.00053752883,0.0003275964,0.002342554,0.0032076794,92.94612121582031,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|bình tân,0.0014469201,0.00032017872,0.0010286459,0.0027957447,101.93382263183594,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Singaporean,0.00094112474,0.0006867638,0.00086532,0.0024932085,124.87847137451172,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Type_quán nhậu,0.00018273797,0.00026906098,0.0016331212,0.0020849202,92.78633117675781,Full-service dining,Nhà hàng & quán nhậu,binary
+District_hcm|9,0.00022873876,0.00060938287,0.0012011332,0.0020392549,101.91827392578125,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|bà rịa,0.0012051825,0.0,0.0006179691,0.0018231516,93.36157989501953,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_quán cơm văn phòng,0.00032399184,0.00019965618,0.0011488122,0.0016724602,167.72523498535156,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_nhà hàng sang trọng,0.00070117996,4.629045e-05,0.0005353536,0.001282824,32.59199905395508,Full-service dining,Nhà hàng & quán nhậu,binary
+Is_Vegetarian,0.00044283632,8.7676664e-05,0.00065573363,0.0011862466,34.756717681884766,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+District_bình dương|thuận an,0.00023877794,0.0003885171,0.00054859236,0.0011758874,35.38288879394531,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|cờ đỏ,0.0,0.00090210885,0.00021891513,0.001121024,51.37665939331055,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|ô môn,0.0,0.0011177651,0.0,0.0011177651,32.554752349853516,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Same_Min_Max,0.0010482122,3.5989986e-05,0.0,0.0010842022,26.886932373046875,Pricing,Giá & phân khúc giá,continuous + binary
+Style_International,0.00054433127,8.759537e-05,0.00024578886,0.00087771553,26.582712173461914,International / other styles,Phong cách quốc tế / khác,binary
+District_bình dương|tân uyên,0.00053187576,7.2661176e-05,0.00022526912,0.0008298061,24.206693649291992,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|dầu tiếng,0.000803201,0.0,0.0,0.000803201,49.24885559082031,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_infrequent_sklearn,0.00047399744,0.00011863906,0.00021039802,0.0008030345,25.796476364135742,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|phú mỹ,0.00038478966,0.00011284082,0.00022846315,0.0007260936,23.57515525817871,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|hóc môn,6.4474065e-05,0.0001801003,0.000472865,0.00071743934,32.48170471191406,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|3,0.00026967525,0.0002681331,0.00017740457,0.0007152129,27.667476654052734,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|4,0.00024582015,5.868293e-05,0.0003394874,0.00064399047,32.57497024536133,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Type_khu ẩm thực,7.442153e-05,0.00024314965,0.00028403458,0.00060160575,27.583194732666016,Casual & street dining,Quán bình dân & ăn vặt,binary
+Style_French,0.00016579324,0.00010998496,0.0003142616,0.00059003977,29.190475463867188,Western cuisines,Ẩm thực Âu - Mỹ,binary
+District_bình dương|phú giáo,0.00050232146,0.0,0.0,0.00050232146,29.55682945251465,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Style_Malaysian,0.0,0.0,0.0002622713,0.0002622713,10.126701354980469,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+District_vũng tàu|long điền,8.577258e-05,0.00017165244,0.0,0.000257425,10.648347854614258,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|phong điền,0.0,0.00023413029,0.0,0.00023413029,9.786843299865723,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|côn đảo,0.00016752473,0.0,4.702606e-05,0.00021455079,6.9810590744018555,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|củ chi,0.0,0.00014430474,5.239164e-05,0.00019669638,7.840857982635498,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|châu đốc,0.0,0.00015490371,0.0,0.00015490371,3.309854745864868,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|trảng bom,0.0,0.0,0.00010036823,0.00010036823,4.364106178283691,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|long thành,0.0,0.0,9.186132e-05,9.186132e-05,3.4952940940856934,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|nhơn trạch,0.0,3.7455637e-05,4.183565e-05,7.929129e-05,2.2981247901916504,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|định quán,0.0,6.905577e-05,0.0,6.905577e-05,1.9219622611999512,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|bình thủy,0.0,6.549081e-05,0.0,6.549081e-05,8.83993911743164,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|cái răng,4.903181e-05,0.0,0.0,4.903181e-05,1.729170799255371,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|bến cát,1.9430801e-05,0.0,0.0,1.9430801e-05,0.5477097630500793,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
 Style_Spanish,0.0,0.0,0.0,0.0,0.0,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_German,0.0,0.0,0.0,0.0,0.0,Western cuisines,Ẩm thực Âu - Mỹ,binary
 Is_Healthy,0.0,0.0,0.0,0.0,0.0,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+District_cần thơ|thốt nốt,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|tri tôn,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|châu thành,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|chợ mới,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|châu đức,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|cần giờ,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|xuyên mộc,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|đất đỏ,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|long khánh,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|thống nhất,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|vĩnh cửu,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|xuân lộc,0.0,0.0,0.0,0.0,0.0,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
