@@ -1,0 +1,9 @@
+{
+  "n_estimators": 300,
+  "min_samples_leaf": 2,
+  "max_samples": null,
+  "max_features": "sqrt",
+  "max_depth": 20,
+  "criterion": "gini",
+  "class_weight": null
+}

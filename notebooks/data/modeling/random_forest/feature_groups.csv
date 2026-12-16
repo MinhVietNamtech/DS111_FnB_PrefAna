@@ -1,0 +1,122 @@
+﻿feature,group,group_vi,kind
+Latitude,Location,Vị trí địa lý (tọa độ),continuous
+Longitude,Location,Vị trí địa lý (tọa độ),continuous
+City_an giang,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_bình dương,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_cần thơ,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_hcm,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_vũng tàu,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+City_đồng nai,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|châu thành,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|châu đốc,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|chợ mới,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|long xuyên,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_an giang|tri tôn,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|bến cát,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|dĩ an,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|dầu tiếng,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|phú giáo,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|thuận an,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|thủ dầu một,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_bình dương|tân uyên,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|bình thủy,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|cái răng,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|cờ đỏ,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|ninh kiều,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|phong điền,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|thốt nốt,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_cần thơ|ô môn,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|1,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|10,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|11,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|12,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|2,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|3,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|4,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|5,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|6,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|7,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|8,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|9,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|bình chánh,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|bình thạnh,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|bình tân,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|cần giờ,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|củ chi,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|gò vấp,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|hóc môn,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|nhà bè,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|phú nhuận,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|thủ đức,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|tân bình,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_hcm|tân phú,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|bà rịa,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|châu đức,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|côn đảo,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|long điền,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|phú mỹ,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|vũng tàu,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|xuyên mộc,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_vũng tàu|đất đỏ,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|biên hòa,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|long khánh,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|long thành,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|nhơn trạch,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|thống nhất,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|trảng bom,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|vĩnh cửu,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|xuân lộc,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_đồng nai|định quán,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+District_infrequent_sklearn,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Ward_freq,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Has_ward,Administrative area,"Đơn vị hành chính (tỉnh, quận, phường)",binary + continuous
+Min_Price,Pricing,Giá & phân khúc giá,continuous + binary
+Max_Price,Pricing,Giá & phân khúc giá,continuous + binary
+Price_range,Pricing,Giá & phân khúc giá,continuous + binary
+Same_Min_Max,Pricing,Giá & phân khúc giá,continuous + binary
+Avg_open_hour,Operating hours,Thời gian hoạt động,continuous + binary
+Avg_close_hour,Operating hours,Thời gian hoạt động,continuous + binary
+Avg_open_duration,Operating hours,Thời gian hoạt động,continuous + binary
+Is_open_after_22,Operating hours,Thời gian hoạt động,continuous + binary
+Is_open_weekend,Operating hours,Thời gian hoạt động,continuous + binary
+Cuisines_MainDish,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Beverage,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Dessert,Menu composition,Cơ cấu thực đơn,count
+Cuisines_Snack,Menu composition,Cơ cấu thực đơn,count
+Cuisines_VarietyScore,Menu composition,Cơ cấu thực đơn,count
+Is_Vegetarian,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+Is_Healthy,Dietary focus,"Định hướng ăn uống (chay, healthy)",binary
+Has_Online_delivery,Services & amenities,Dịch vụ & tiện ích,binary
+Has_Table_booking,Services & amenities,Dịch vụ & tiện ích,binary
+Has_Wifi,Services & amenities,Dịch vụ & tiện ích,binary
+Style_Vietnamese,Vietnamese cuisine,Ẩm thực Việt,binary
+Style_Asian,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Chinese,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Japanese,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Korean,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Taiwanese,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Thai,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Filipino,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Malaysian,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Cambodian,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_Singaporean,Asian cuisines,Ẩm thực châu Á (ngoài Việt Nam),binary
+Style_American,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_European,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_French,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_German,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Italian,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_Spanish,Western cuisines,Ẩm thực Âu - Mỹ,binary
+Style_International,International / other styles,Phong cách quốc tế / khác,binary
+Style_Other,International / other styles,Phong cách quốc tế / khác,binary
+Type_quán ăn,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_quán cơm văn phòng,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_ăn vặt/vỉa hè,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_khu ẩm thực,Casual & street dining,Quán bình dân & ăn vặt,binary
+Type_nhà hàng,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_nhà hàng sang trọng,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_buffet,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_quán nhậu,Full-service dining,Nhà hàng & quán nhậu,binary
+Type_café/dessert,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Type_tiệm bánh,Café & bakery,"Cà phê, tráng miệng & tiệm bánh",binary
+Type_shop online,Online / other type,Bán online / loại hình khác,binary
+Type_Other,Online / other type,Bán online / loại hình khác,binary
