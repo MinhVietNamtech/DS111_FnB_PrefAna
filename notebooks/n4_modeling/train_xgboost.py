@@ -1,5 +1,8 @@
 import argparse
 from pathlib import Path
+
+import joblib
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xgboost as xgb
@@ -7,7 +10,7 @@ from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
 
 from modeling_utils import (DEFAULT_TRAIN, DEFAULT_TEST, MODELING_OUT, CLASS_NAMES, RANDOM_STATE,
                             feature_group_table, load_train_test, evaluate, group_importance,
-                            plot_summary, save_results)
+                            plot_summary, save_results, build_explainer, plot_waterfall)
 
 DEFAULT_OUT = MODELING_OUT / "xgboost"
 
@@ -53,6 +56,7 @@ def main(argv=None):
     parser.add_argument("--test", default=str(DEFAULT_TEST))
     parser.add_argument("--out_dir", default=str(DEFAULT_OUT))
     parser.add_argument("--n_iter", type=int, default=30, help="Số tổ hợp siêu tham số thử")
+    parser.add_argument("--n_background", type=int, default=30, help="Số dòng train làm nền cho SHAP explainer")
     arg = parser.parse_args(argv)
     out = Path(arg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -72,6 +76,11 @@ def main(argv=None):
 
     # 3. Tầm quan trọng đặc trưng & theo nhóm (SHAP trên tập test)
     imp, group_imp = group_importance(shap_importance(model, X_test), groups)
+    
+    explainer = build_explainer(model, X_train, algorithm='permutation', n_background=arg.n_background)
+    joblib.dump(explainer, out / "explainer.joblib", compress=3)
+    fig, _ = plot_waterfall(out / "explainer.joblib", X_test.iloc[[0]], out / "waterfall_test0.png")
+    plt.close(fig)
 
     # 4. Lưu kết quả
     model.save_model(out / "model.json")

@@ -181,11 +181,15 @@ def save_results(out, search, metrics, proba, y_pred, y_test, groups, imp, group
     group_imp.to_csv(out / "group_importance.csv", index_label="group", encoding="utf-8-sig")
     print(f"\nĐã lưu kết quả vào {out}")
 
-def build_explainer(model, X_background, n_background=30):
+def build_explainer(model, X_background, algorithm="permutation", n_background=30):
     background = shap.sample(X_background, n_background, random_state=RANDOM_STATE)
-    return shap.Explainer(model.predict_proba, background, algorithm="permutation",
-                          feature_names=list(X_background.columns), output_names=CLASS_NAMES,
-                          seed=RANDOM_STATE)
+    if algorithm == "tree":
+        explainer = shap.TreeExplainer(model, background)
+    else:
+        explainer = shap.Explainer(model.predict_proba, background, algorithm=algorithm,
+                                   output_names=CLASS_NAMES, seed=RANDOM_STATE)
+    explainer.feature_names = list(X_background.columns)
+    return explainer
 
 def group_explanation(sv, groups):
     names = list(dict.fromkeys(groups["group"]))

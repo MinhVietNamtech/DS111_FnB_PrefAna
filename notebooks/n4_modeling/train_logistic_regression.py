@@ -1,16 +1,18 @@
 import argparse
 from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
 import sklearn
+import matplotlib.pyplot as plt
 from scipy.stats import loguniform
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
 
 from modeling_utils import (DEFAULT_TRAIN, DEFAULT_TEST, MODELING_OUT, CLASS_NAMES, RANDOM_STATE,
                             expand_columns, feature_group_table, load_train_test, evaluate,
-                            group_importance, plot_summary, save_results)
+                            group_importance, plot_summary, save_results, build_explainer, plot_waterfall)
 
 DEFAULT_OUT = MODELING_OUT / "logistic_regression"
 
@@ -60,6 +62,7 @@ def main(argv=None):
     parser.add_argument("--out_dir", default=str(DEFAULT_OUT))
     parser.add_argument("--n_iter", type=int, default=30, help="Số tổ hợp siêu tham số thử")
     parser.add_argument("--keep_all", action="store_true", help="Không bỏ các cột trong LINEAR_DROP")
+    parser.add_argument("--n_background", type=int, default=30, help="Số dòng train làm nền cho SHAP explainer")
     arg = parser.parse_args(argv)
     out = Path(arg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -84,6 +87,11 @@ def main(argv=None):
     # 3. Tầm quan trọng đặc trưng & theo nhóm (SHAP tuyến tính trên tập test)
     imp, group_imp = group_importance(linear_shap_importance(model, X_train, X_test), groups)
     print(f"Số đặc trưng bị L1 loại (hệ số = 0 ở cả 3 lớp): {int(imp['zero_coef'].sum())}/{len(imp)}")
+
+    explainer = build_explainer(model, X_train, algorithm='permutation', n_background=arg.n_background)
+    joblib.dump(explainer, out / "explainer.joblib", compress=3)
+    fig, _ = plot_waterfall(out / "explainer.joblib", X_test.iloc[[0]], out / "waterfall_test0.png")
+    plt.close(fig)
 
     # 4. Lưu kết quả
     joblib.dump(model, out / "model.joblib")

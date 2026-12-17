@@ -10,7 +10,6 @@ from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV, train_t
 
 from modeling_utils import (DEFAULT_TRAIN, DEFAULT_TEST, MODELING_OUT, CLASS_NAMES, RANDOM_STATE,
                             feature_group_table, load_train_test, evaluate, group_importance,
-                            ###
                             plot_summary, save_results, build_explainer, plot_waterfall)
 
 DEFAULT_OUT = MODELING_OUT / 'svm'
@@ -26,15 +25,12 @@ def tune(X, y, n_iter):
     base = SVC(random_state=RANDOM_STATE)
     search = RandomizedSearchCV(base, PARAM_DIST, n_iter=n_iter, scoring='f1_macro',
                                 cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE),
-                                ###
                                 random_state=RANDOM_STATE, n_jobs=1, verbose=1, refit=False)
     search.fit(X, y)
-    ###
     model = SVC(**search.best_params_, probability=True, random_state=RANDOM_STATE).fit(X, y)
 
     return search, model
 
-###
 def shap_importance(explainer, X, y, sample_size):
     if sample_size and sample_size < len(X):
         X, _ = train_test_split(X, train_size=sample_size, stratify=y, random_state=RANDOM_STATE)
@@ -61,8 +57,7 @@ def main(args: argparse.Namespace) -> None:
 
     proba,  y_pred, cm, metrics = evaluate(model, search, X_train, y_train, X_test, y_test)
 
-    ###
-    explainer = build_explainer(model, X_train, args.n_background)
+    explainer = build_explainer(model, X_train, algorithm='permutation', n_background=args.n_background)
     joblib.dump(explainer, out / 'explainer.joblib', compress=3)
     imp, group_imp = group_importance(shap_importance(explainer, X_test, y_test, shap_sample), groups)
     fig, _ = plot_waterfall(out / 'explainer.joblib', X_test.iloc[[0]], out / 'waterfall_test0.png')
