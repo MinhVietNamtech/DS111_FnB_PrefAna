@@ -6,11 +6,11 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.svm import SVC
-from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV, train_test_split
+from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
 
 from modeling_utils import (DEFAULT_TRAIN, DEFAULT_TEST, MODELING_OUT, CLASS_NAMES, RANDOM_STATE,
                             feature_group_table, load_train_test, evaluate, group_importance,
-                            plot_summary, save_results, build_explainer, plot_waterfall)
+                            plot_summary, save_results, build_explainer, plot_waterfall, explainer_importance)
 
 DEFAULT_OUT = MODELING_OUT / 'svm'
 
@@ -31,16 +31,6 @@ def tune(X, y, n_iter):
 
     return search, model
 
-def shap_importance(explainer, X, y, sample_size):
-    if sample_size and sample_size < len(X):
-        X, _ = train_test_split(X, train_size=sample_size, stratify=y, random_state=RANDOM_STATE)
-    values = explainer(X).values
-    per_class = np.abs(values).mean(axis=0)
-    imp = pd.DataFrame(per_class, index=X.columns, columns=[f"shap_{c}" for c in CLASS_NAMES])
-    imp["shap_total"] = imp.sum(axis=1)
-
-    return imp.sort_values("shap_total", ascending=False)
-
 def main(args: argparse.Namespace) -> None:
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -59,7 +49,7 @@ def main(args: argparse.Namespace) -> None:
 
     explainer = build_explainer(model, X_train, algorithm='permutation', n_background=args.n_background)
     joblib.dump(explainer, out / 'explainer.joblib', compress=3)
-    imp, group_imp = group_importance(shap_importance(explainer, X_test, y_test, shap_sample), groups)
+    imp, group_imp = group_importance(explainer_importance(explainer, X_test, y_test, shap_sample), groups)
     fig, _ = plot_waterfall(out / 'explainer.joblib', X_test.iloc[[0]], out / 'waterfall_test0.png')
     plt.close(fig)
 
@@ -96,7 +86,7 @@ if __name__ == '__main__':
     parser.add_argument(
         '--n_background',
         type=int,
-        default=30,
+        default=100,
         help='Number of training rows used as SHAP background'
     )
     main(parser.parse_args())

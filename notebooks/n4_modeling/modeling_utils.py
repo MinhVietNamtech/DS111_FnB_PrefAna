@@ -13,6 +13,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pandas.api.types import is_numeric_dtype
+from sklearn.model_selection import train_test_split
 from sklearn.metrics import (accuracy_score, f1_score, precision_score, recall_score,
                              classification_report, confusion_matrix)
 
@@ -181,7 +182,7 @@ def save_results(out, search, metrics, proba, y_pred, y_test, groups, imp, group
     group_imp.to_csv(out / "group_importance.csv", index_label="group", encoding="utf-8-sig")
     print(f"\nĐã lưu kết quả vào {out}")
 
-def build_explainer(model, X_background, algorithm="permutation", n_background=30):
+def build_explainer(model, X_background, algorithm="permutation", n_background=100):
     background = shap.sample(X_background, n_background, random_state=RANDOM_STATE)
     if algorithm == "tree":
         explainer = shap.TreeExplainer(model, background)
@@ -190,6 +191,14 @@ def build_explainer(model, X_background, algorithm="permutation", n_background=3
                                    output_names=CLASS_NAMES, seed=RANDOM_STATE)
     explainer.feature_names = list(X_background.columns)
     return explainer
+
+def explainer_importance(explainer, X, y, sample_size=0):
+    if sample_size and sample_size < len(X):
+        X, _ = train_test_split(X, train_size=sample_size, stratify=y, random_state=RANDOM_STATE)
+    values = explainer(X).values
+    imp = pd.DataFrame(np.abs(values).mean(axis=0), index=X.columns, columns=[f"shap_{c}" for c in CLASS_NAMES])
+    imp["shap_total"] = imp.sum(axis=1)
+    return imp.sort_values("shap_total", ascending=False)
 
 def group_explanation(sv, groups):
     names = list(dict.fromkeys(groups["group"]))

@@ -10,7 +10,7 @@ from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
 
 from modeling_utils import (DEFAULT_TRAIN, DEFAULT_TEST, MODELING_OUT, CLASS_NAMES, RANDOM_STATE,
                             feature_group_table, load_train_test, evaluate, group_importance,
-                            plot_summary, save_results, build_explainer, plot_waterfall)
+                            plot_summary, save_results, build_explainer, plot_waterfall, explainer_importance)
 
 DEFAULT_OUT = MODELING_OUT / "xgboost"
 
@@ -56,7 +56,9 @@ def main(argv=None):
     parser.add_argument("--test", default=str(DEFAULT_TEST))
     parser.add_argument("--out_dir", default=str(DEFAULT_OUT))
     parser.add_argument("--n_iter", type=int, default=30, help="Số tổ hợp siêu tham số thử")
-    parser.add_argument("--n_background", type=int, default=30, help="Số dòng train làm nền cho SHAP explainer")
+    parser.add_argument("--shap_sample", type=int, default=1000,
+                        help="Số quán test (lấy mẫu phân tầng) dùng tính SHAP; 0 = toàn bộ tập test")
+    parser.add_argument("--n_background", type=int, default=100, help="Số dòng train làm nền cho SHAP explainer")
     arg = parser.parse_args(argv)
     out = Path(arg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -74,11 +76,13 @@ def main(argv=None):
     # 2. Dự đoán & đánh giá trên test
     proba, y_pred, cm, metrics = evaluate(model, search, X_train, y_train, X_test, y_test)
 
-    # 3. Tầm quan trọng đặc trưng & theo nhóm (SHAP trên tập test)
-    imp, group_imp = group_importance(shap_importance(model, X_test), groups)
-    
+    # 3. Tầm quan trọng đặc trưng & theo nhóm (SHAP thang xác suất trên mẫu của tập test)
     explainer = build_explainer(model, X_train, algorithm='permutation', n_background=arg.n_background)
     joblib.dump(explainer, out / "explainer.joblib", compress=3)
+    imp = explainer_importance(explainer, X_test, y_test, arg.shap_sample)
+    native = shap_importance(model, X_test)[["shap_total", "gain"]]
+    imp = imp.join(native.rename(columns={"shap_total": "logodds_shap_total"}))
+    imp, group_imp = group_importance(imp, groups)
     fig, _ = plot_waterfall(out / "explainer.joblib", X_test.iloc[[0]], out / "waterfall_test0.png")
     plt.close(fig)
 
