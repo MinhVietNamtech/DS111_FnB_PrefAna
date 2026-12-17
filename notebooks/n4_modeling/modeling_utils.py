@@ -5,12 +5,15 @@ Phần dùng chung cho các script mô hình trong n4_modeling:
 import json
 from pathlib import Path
 
+import joblib
+import shap
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pandas.api.types import is_numeric_dtype
+from sklearn.model_selection import train_test_split
 from sklearn.metrics import (accuracy_score, f1_score, precision_score, recall_score,
                              classification_report, confusion_matrix)
 
@@ -178,3 +181,53 @@ def save_results(out, search, metrics, proba, y_pred, y_test, groups, imp, group
     imp.to_csv(out / "feature_importance.csv", index_label="feature", encoding="utf-8-sig")
     group_imp.to_csv(out / "group_importance.csv", index_label="group", encoding="utf-8-sig")
     print(f"\nĐã lưu kết quả vào {out}")
+
+def build_explainer(model, X_background, algorithm="permutation", n_background=100):
+    background = shap.sample(X_background, n_background, random_state=RANDOM_STATE)
+    if algorithm == "tree":
+        explainer = shap.TreeExplainer(model, background)
+    else:
+        explainer = shap.Explainer(model.predict_proba, background, algorithm=algorithm,
+                                   output_names=CLASS_NAMES, seed=RANDOM_STATE)
+    explainer.feature_names = list(X_background.columns)
+    return explainer
+
+def explainer_importance(explainer, X, y, sample_size=0):
+    if sample_size and sample_size < len(X):
+        X, _ = train_test_split(X, train_size=sample_size, stratify=y, random_state=RANDOM_STATE)
+    values = explainer(X).values
+    imp = pd.DataFrame(np.abs(values).mean(axis=0), index=X.columns, columns=[f"shap_{c}" for c in CLASS_NAMES])
+    imp["shap_total"] = imp.sum(axis=1)
+    return imp.sort_values("shap_total", ascending=False)
+
+def group_explanation(sv, groups):
+    names = list(dict.fromkeys(groups["group"]))
+    idx = {f: i for i, f in enumerate(sv.feature_names)}
+    vals, labels = [], []
+    for g in names:
+        cols = [idx[f] for f in groups.loc[groups["group"] == g, "feature"]]
+        vals.append(sv.values[cols].sum(axis=0))
+        top = sv.feature_names[cols[int(np.abs(sv.values[cols]).sum(axis=1).argmax())]]
+        labels.append(f"{g} ({top})" if len(cols) > 1 else g)
+    return shap.Explanation(np.stack(vals), base_values=sv.base_values, data=None,
+                            feature_names=labels, output_names=CLASS_NAMES)
+
+def plot_waterfall(expl_path, sample, save_path=None, class_name=None, grouped=True, max_display=16, title=None):
+    explainer = joblib.load(expl_path)
+    if isinstance(sample, pd.Series):
+        sample = sample.to_frame().T
+    sample = sample.drop(columns=[LABEL_COL], errors="ignore")[explainer.feature_names].iloc[[0]].astype(float)
+    sv = explainer(sample)[0]
+    proba = sv.base_values + sv.values.sum(axis=0)
+    pred = int(np.argmax(proba))
+    cls = pred if class_name is None else CLASS_NAMES.index(class_name)
+    if grouped:
+        sv = group_explanation(sv, feature_group_table(list(sv.feature_names)))
+    plt.figure()
+    shap.plots.waterfall(sv[:, cls], max_display=max_display, show=False)
+    fig = plt.gcf()
+    fig.suptitle(title or f"Dự đoán: {CLASS_NAMES[pred]} (p = {proba[pred]:.2f}) | "
+                          f"giải thích lớp: {CLASS_NAMES[cls]} (p = {proba[cls]:.2f})")
+    if save_path:
+        fig.savefig(save_path, dpi=150, bbox_inches="tight")
+    return fig, dict(zip(CLASS_NAMES, proba))
