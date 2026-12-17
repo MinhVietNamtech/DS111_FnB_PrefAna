@@ -1,11 +1,12 @@
 # n4_modeling – Mô hình
 
-Hai mô hình dự đoán `preference_level` (low / moderate / high) trên cùng dữ liệu và cùng quy trình:
+Ba mô hình dự đoán `preference_level` (low / moderate / high) trên cùng dữ liệu và cùng quy trình:
 
 | Script | Mô hình | Vai trò |
 |---|---|---|
 | `train_logistic_regression.py` | Logistic Regression đa lớp (Elastic-net) | Mô hình truyền thống, dễ diễn giải (hệ số), làm mốc so sánh |
-| `train_xgboost.py` | XGBoost | Mô hình hộp đen, độ chính xác cao hơn |
+| `train_random_forest.py` | Random Forest | Mô hình hộp đen dạng bagging, so sánh với boosting |
+| `train_xgboost.py` | XGBoost | Mô hình hộp đen dạng boosting |
 | `modeling_utils.py` | — | Phần dùng chung: đường dẫn mặc định, `FEATURE_GROUPS`, đọc dữ liệu, đánh giá, tầm quan trọng theo nhóm, biểu đồ, lưu kết quả |
 
 Quy trình của mỗi script:
@@ -17,18 +18,20 @@ Quy trình của mỗi script:
 ## Cài đặt và chạy (từ thư mục `notebooks/`)
 
 ```bash
-pip install xgboost        # chưa có trong requirements.txt
+pip install xgboost shap   # chưa có trong requirements.txt (shap dùng cho Random Forest)
 python n4_modeling/train_logistic_regression.py
+python n4_modeling/train_random_forest.py
 python n4_modeling/train_xgboost.py
 # tùy chọn chung: --train <file.csv> --test <file.csv> --n_iter 40 --out_dir <thư mục>
 # riêng logistic regression: --keep_all (không bỏ các cột trùng thông tin)
+# riêng random forest: --shap_sample 1000 (số quán test dùng tính SHAP; 0 = toàn bộ)
 ```
 
 | Tham số | Mặc định |
 |---|---|
 | `--train`, `--test` | `FnB/data_processed/{train,test}/*_reduced.csv` (đã scale) |
-| `--n_iter` | 30 tổ hợp siêu tham số (mỗi script khoảng 4–5 phút) |
-| `--out_dir` | `notebooks/data/modeling/logistic_regression` hoặc `.../xgboost` |
+| `--n_iter` | 30 tổ hợp siêu tham số (khoảng 4–5 phút; Random Forest khoảng 10 phút) |
+| `--out_dir` | `notebooks/data/modeling/logistic_regression`, `.../random_forest` hoặc `.../xgboost` |
 
 ## Logistic Regression
 
@@ -37,20 +40,26 @@ python n4_modeling/train_xgboost.py
 * Tầm quan trọng là SHAP tuyến tính: `w_kj × (x_j − trung bình train của x_j)` trên thang log-odds của lớp k, cùng đơn vị với SHAP của XGBoost nên so sánh được giữa hai mô hình. `feature_importance.csv` có thêm hệ số của từng lớp (`coef_low`, `coef_moderate`, `coef_high`) và cột `zero_coef` (đặc trưng bị L1 loại).
 * Hệ số của mô hình softmax chỉ có ý nghĩa tương đối giữa các lớp: hệ số dương ở `coef_high` nghĩa là đặc trưng tăng thì khả năng thuộc lớp high tăng so với hai lớp còn lại.
 
+## Random Forest
+
+* Siêu tham số: `n_estimators`, `criterion`, `max_depth` (8–20), `min_samples_leaf`, `max_features`, `max_samples`, `class_weight`. `max_depth` bị giới hạn vì cây mọc hết cỡ làm TreeSHAP chậm hàng chục lần (khoảng 6 phút cho 300 quán so với vài giây ở độ sâu 12) và dễ overfit.
+* Tầm quan trọng: TreeSHAP (thư viện `shap`) trên mẫu phân tầng 1,000 quán của tập test. Random Forest của sklearn cho ra xác suất nên SHAP ở **thang xác suất**, khác thang log-odds của Logistic Regression và XGBoost: so sánh thứ hạng và tỷ lệ theo nhóm, không so sánh giá trị tuyệt đối. `feature_importance.csv` có thêm cột `mdi` (độ quan trọng giảm impurity có sẵn của sklearn, thiên vị biến liên tục) để đối chiếu.
+* `model.joblib` khá lớn (khoảng 15 MB) nên không nên đưa lên git.
+
 ## Kết quả (mỗi thư mục output)
 
 | File | Nội dung |
 |---|---|
-| `model.joblib` (LR) / `model.json` (XGBoost) | Mô hình đã huấn luyện |
+| `model.joblib` (LR, Random Forest) / `model.json` (XGBoost) | Mô hình đã huấn luyện |
 | `best_params.json` | Siêu tham số tốt nhất |
 | `metrics.json` | F1 trên cross-validation, train và test; báo cáo từng lớp; ma trận nhầm lẫn |
 | `test_predictions.csv` | Nhãn thật, nhãn dự đoán và xác suất từng lớp |
 | `feature_groups.csv` | Đặc trưng → nhóm (tên tiếng Anh và tiếng Việt, kiểu dữ liệu) |
 | `feature_importance.csv`, `group_importance.csv` | Mean \|SHAP\| theo từng đặc trưng và theo từng nhóm |
-| `logistic_regression_summary.png` / `xgboost_summary.png` | Biểu đồ tầm quan trọng theo nhóm và ma trận nhầm lẫn |
+| `logistic_regression_summary.png` / `random_forest_summary.png` / `xgboost_summary.png` | Biểu đồ tầm quan trọng theo nhóm và ma trận nhầm lẫn |
 
 ## Nhóm đặc trưng
 
 Location · Administrative area · Pricing · Operating hours · Menu composition · Dietary focus · Services & amenities · Vietnamese cuisine · Asian cuisines · Western cuisines · International / other styles · Casual & street dining · Full-service dining · Café & bakery · Online / other type.
 
-Danh sách cột của từng nhóm nằm trong `FEATURE_GROUPS` ở `modeling_utils.py` (dùng chung cho cả hai mô hình). Tên kết thúc bằng `*` là tiền tố: nhóm **Administrative area** gồm mọi cột `City_*`, `District_*` (số cột phụ thuộc dữ liệu train) cùng `Ward_freq`, `Has_ward`; nhóm **Location** chỉ có tọa độ `Latitude`, `Longitude`. Nếu thêm cột mới vào dữ liệu, cần xếp cột đó vào một nhóm, nếu không script sẽ báo lỗi.
+Danh sách cột của từng nhóm nằm trong `FEATURE_GROUPS` ở `modeling_utils.py` (dùng chung cho cả ba mô hình). Tên kết thúc bằng `*` là tiền tố: nhóm **Administrative area** gồm mọi cột `City_*`, `District_*` (số cột phụ thuộc dữ liệu train) cùng `Ward_freq`, `Has_ward`; nhóm **Location** chỉ có tọa độ `Latitude`, `Longitude`. Nếu thêm cột mới vào dữ liệu, cần xếp cột đó vào một nhóm, nếu không script sẽ báo lỗi.

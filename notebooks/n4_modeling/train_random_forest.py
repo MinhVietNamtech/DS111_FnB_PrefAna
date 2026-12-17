@@ -18,7 +18,7 @@ DEFAULT_OUT = MODELING_OUT / "random_forest"
 PARAM_DIST = {
     "n_estimators": [200, 300, 400, 600],
     "criterion": ["gini", "entropy"],
-    "max_depth": [8, 10, 12, 16, 20],
+    "max_depth": [8, 10, 12, 16, 20, 22, 24, 27],
     "min_samples_leaf": [2, 5, 10, 20],
     "max_features": ["sqrt", "log2", 0.3, 0.5],
     "max_samples": [None, 0.7, 0.9],              # tỷ lệ mẫu bootstrap cho mỗi cây
