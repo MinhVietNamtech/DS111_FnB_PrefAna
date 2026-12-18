@@ -128,16 +128,39 @@ def evaluate(model, search, X_train, y_train, X_test, y_test):
     return proba, y_pred, cm, metrics
 
 
-def group_importance(imp, groups):
-    """Cộng mean |SHAP| của các đặc trưng theo nhóm; imp cần các cột shap_low/moderate/high/total."""
+# Giá trị SHAP từng quán của lần gọi explainer_importance() gần nhất, để group_importance() cộng theo nhóm
+# giống biểu đồ waterfall mà không cần sửa các script huấn luyện.
+_LAST_SHAP = {}
+
+
+def group_importance(imp, groups, shap_values=None, columns=None):
+    """Tầm quan trọng theo nhóm, cùng cách với biểu đồ waterfall (group_explanation):
+    với mỗi quán, cộng SHAP CÓ DẤU của các đặc trưng trong nhóm, rồi lấy trung bình trị tuyệt đối trên các quán
+    (từng lớp), cộng 3 lớp. Nhờ vậy nhóm có nhiều cột one-hot (City_*, District_*) không bị thổi phồng.
+    shap_values: mảng (n_quán, n_đặc_trưng, 3); mặc định lấy từ lần gọi explainer_importance() gần nhất.
+    Nếu không có giá trị từng quán, quay về cách cũ (cộng mean |SHAP| của từng đặc trưng).
+    Cột sum_abs_shap_total giữ kết quả cách cũ để đối chiếu."""
     imp = imp.join(groups.set_index("feature")[["group", "group_vi", "kind"]])
-    group_imp = (imp.groupby("group")
-                 .agg(n_features=("shap_total", "size"), shap_total=("shap_total", "sum"),
-                      shap_low=("shap_low", "sum"), shap_moderate=("shap_moderate", "sum"),
-                      shap_high=("shap_high", "sum"), top_feature=("shap_total", "idxmax")))
+    if shap_values is None and _LAST_SHAP and set(_LAST_SHAP["columns"]) == set(imp.index):
+        shap_values, columns = _LAST_SHAP["values"], _LAST_SHAP["columns"]
+    group_imp = imp.groupby("group").agg(n_features=("shap_total", "size"), top_feature=("shap_total", "idxmax"))
+    class_cols = [f"shap_{c}" for c in CLASS_NAMES]
+    if shap_values is not None:
+        col_idx = {c: i for i, c in enumerate(columns)}
+        per_group = {g: np.abs(shap_values[:, [col_idx[f] for f in feats], :].sum(axis=1)).mean(axis=0)
+                     for g, feats in imp.groupby("group").groups.items()}       # (3,) mỗi nhóm
+        group_vals = pd.DataFrame(per_group, index=class_cols).T
+        method = "mean |tổng SHAP có dấu của nhóm|"
+    else:
+        group_vals = imp.groupby("group")[class_cols].sum()
+        method = "tổng mean |SHAP| của từng đặc trưng (không có SHAP từng quán)"
+    group_imp = group_imp.join(group_vals)
+    group_imp["shap_total"] = group_imp[class_cols].sum(axis=1)
     group_imp["share"] = group_imp["shap_total"] / group_imp["shap_total"].sum()
+    group_imp["sum_abs_shap_total"] = imp.groupby("group")["shap_total"].sum()
+    group_imp = group_imp[["n_features", "shap_total", *class_cols, "top_feature", "share", "sum_abs_shap_total"]]
     group_imp = group_imp.sort_values("share", ascending=False)
-    print("\nTầm quan trọng theo nhóm:")
+    print(f"\nTầm quan trọng theo nhóm ({method}):")
     print(group_imp[["n_features", "share", "top_feature"]].to_string(formatters={"share": "{:.1%}".format}))
     return imp, group_imp
 
@@ -148,7 +171,7 @@ def plot_summary(group_imp, cm, metrics, path, model_name):
     axes[0].barh(g.index, g["share"] * 100, color="#3b6ea8")
     for i, v in enumerate(g["share"] * 100):
         axes[0].text(v + 0.3, i, f"{v:.1f}%", va="center", fontsize=9)
-    axes[0].set_xlabel("Tỉ lệ đóng góp (% tổng mean |SHAP|)")
+    axes[0].set_xlabel("Tỉ lệ đóng góp (% tổng mean |SHAP nhóm|)")
     axes[0].set_title(f"{model_name}: tầm quan trọng theo nhóm đặc trưng (tập test)")
     axes[0].spines[["top", "right"]].set_visible(False)
 
@@ -195,7 +218,8 @@ def build_explainer(model, X_background, algorithm="permutation", n_background=1
 def explainer_importance(explainer, X, y, sample_size=0):
     if sample_size and sample_size < len(X):
         X, _ = train_test_split(X, train_size=sample_size, stratify=y, random_state=RANDOM_STATE)
-    values = explainer(X).values
+    values = explainer(X).values                                    # (n_quán, n_đặc_trưng, 3)
+    _LAST_SHAP.update(values=values, columns=list(X.columns))        # cho group_importance()
     imp = pd.DataFrame(np.abs(values).mean(axis=0), index=X.columns, columns=[f"shap_{c}" for c in CLASS_NAMES])
     imp["shap_total"] = imp.sum(axis=1)
     return imp.sort_values("shap_total", ascending=False)

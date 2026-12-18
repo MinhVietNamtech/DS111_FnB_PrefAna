@@ -1,0 +1,6 @@
+{
+  "shrinking": false,
+  "kernel": "rbf",
+  "degree": 5,
+  "C": 1.0
+}
