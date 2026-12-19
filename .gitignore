@@ -2,5 +2,8 @@
 .env/
 __pycache__/
 
+.gradio/
+demo/space/
+
 test.*
 CLAUDE.md
