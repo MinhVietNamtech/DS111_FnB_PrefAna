@@ -13,7 +13,7 @@ Quy trình của mỗi script:
 
 1. Tối ưu siêu tham số bằng `RandomizedSearchCV` (Stratified 5-fold, chỉ số macro-F1) trên tập train.
 2. Dự đoán và đánh giá trên tập test: accuracy, precision, recall, F1, ma trận nhầm lẫn.
-3. Tính mức đóng góp của từng đặc trưng (mean |SHAP| trên tập test) và cộng theo **15 nhóm đặc trưng**.
+3. Tính mức đóng góp của từng đặc trưng (mean |SHAP| trên tập test) và theo **15 nhóm đặc trưng**. Tầm quan trọng của nhóm tính giống biểu đồ waterfall: với mỗi quán, cộng SHAP có dấu của các đặc trưng trong nhóm, rồi lấy trung bình trị tuyệt đối trên các quán. Cách này không thổi phồng nhóm có nhiều cột one-hot (`City_*`, `District_*`); kết quả cách cũ (cộng mean |SHAP| của từng đặc trưng) giữ ở cột `sum_abs_shap_total` để đối chiếu.
 
 ## Cài đặt và chạy (từ thư mục `notebooks/`)
 
@@ -55,7 +55,7 @@ python n4_modeling/train_xgboost.py
 | `metrics.json` | F1 trên cross-validation, train và test; báo cáo từng lớp; ma trận nhầm lẫn |
 | `test_predictions.csv` | Nhãn thật, nhãn dự đoán và xác suất từng lớp |
 | `feature_groups.csv` | Đặc trưng → nhóm (tên tiếng Anh và tiếng Việt, kiểu dữ liệu) |
-| `feature_importance.csv`, `group_importance.csv` | Mean \|SHAP\| theo từng đặc trưng và theo từng nhóm |
+| `feature_importance.csv`, `group_importance.csv` | Mean \|SHAP\| theo từng đặc trưng; theo từng nhóm là mean \|tổng SHAP của nhóm\| (cột `sum_abs_shap_total`: cách cũ) |
 | `logistic_regression_summary.png` / `random_forest_summary.png` / `xgboost_summary.png` | Biểu đồ tầm quan trọng theo nhóm và ma trận nhầm lẫn |
 
 ## Nhóm đặc trưng

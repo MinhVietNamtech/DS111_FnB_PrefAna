@@ -1,8 +1,0 @@
-﻿test,stat,effect,effect_name,p,p_holm,significant
-"(a) Mann–Whitney (chuyên > đa dạng, 1 phía)",978923.5,0.1140626404778895,rank-biserial,4.4039174909233916e-08,1.7615669963693566e-07,True
-(b) Chi-square chuyên/đa dạng × nhãn,34.731329122997494,0.11014276120747431,Cramér's V,2.8720216298821135e-08,1.4690663415395118e-07,True
-"(c) partial Spearman VarietyScore (1–4): giá, tỉnh, Type, Style",,-0.08552382340985697,partial ρ,9.972942461980754e-06,2.991882738594226e-05,True
-"(c) partial Spearman cờ chuyên (=1): giá, tỉnh, Type, Style",,0.07692332238684416,partial ρ,7.124109492904437e-05,0.00014248218985808873,True
-(d) CMH theo loại hình chính (high vs không high),37.31709785670062,1.7336394737646827,OR gộp (chuyên vs đa dạng),1.0040051012794038e-09,7.0280357089558265e-09,True
-(e) partial Spearman cờ chuyên (=1) | + tổng số món,,0.00713475752684894,partial ρ,0.7130162677447911,0.7130162677447911,False
-(e) partial Spearman tổng số món | + VarietyScore,,-0.10786651111177378,partial ρ,2.448443902565853e-08,1.4690663415395118e-07,True
